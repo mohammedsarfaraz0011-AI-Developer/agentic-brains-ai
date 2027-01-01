@@ -3,12 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Agentic Brains AI</title>
-<meta name="claude:search" content="Website for Agentic Brains AI, an AI automation agency in Hyderabad. A cinematic 3D scrolling landing page that flies from a starry lake through colour chapters to a night view of Earth from space, showing WhatsApp, lead generation, content and knowledge agents, an impact calculator, FAQ and an enquiry form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Agentic Brains AI builds AI agents that answer, book, follow up and sell for your business, day and night.">
 <meta name="theme-color" content="#070b1c">
+<link rel="canonical" href="https://domain.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic Brains AI">
+<meta property="og:title" content="Agentic Brains AI">
+<meta property="og:description" content="Agentic Brains AI builds AI agents that answer, book, follow up and sell for your business, day and night.">
+<meta property="og:url" content="https://domain.example/">
+<meta property="og:image" content="https://domain.example/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lake at night with a glowing brain of light above the water and the word Tireless around it">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23070b1c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23f0c77a%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="content.js">
+<link rel="modulepreload" href="scene.js">
 </head>
 <body>
 <a class="skip" href="#products">Skip to content</a>
@@ -134,7 +146,7 @@
 
 <section class="gold" id="impact" data-name="Your numbers" data-nav="insights">
   <div><h2>What do missed messages cost you?</h2><p>Put in your own numbers. The starting values are only an example.</p></div>
-  <form class="calc" id="calc" onsubmit="return false">
+  <form class="calc" id="calc">
     <label for="cm">Messages missed in a week<output id="cmo"></output><input id="cm" type="range" min="1" max="100" value="15"></label>
     <label for="cp">Out of 10, how many would have booked?<output id="cpo"></output><input id="cp" type="range" min="1" max="10" value="2"></label>
     <label for="cv">Average value of one booking (₹)<input id="cv" type="number" inputmode="numeric" min="0" step="100" value="1500"></label>
@@ -159,7 +171,9 @@
       <label for="f-industry" class="w">Type of business<select id="f-industry" name="industry"></select></label>
       <label for="f-message" class="w">What should we automate first?<textarea id="f-message" name="message" rows="3" maxlength="1500"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="check" id="check"></div>
       <button class="btn dark w" type="submit" id="send">Get my automation plan <i data-i="arrow"></i></button>
+      <a class="btn dark w" id="callUs" data-tel href="tel:+918297273130" hidden><i data-i="phone"></i>Call 82972 73130</a>
       <p class="w note" id="note" role="status">We use these details only to reply to you.</p>
     </form>
   </div>
@@ -169,8 +183,6 @@
 
 <div class="dock" id="dock"><button id="dockBtn" aria-expanded="false" aria-controls="dockMenu"><span id="dockName">Tireless</span><i data-i="menu"></i></button><nav id="dockMenu" aria-label="Chapters" hidden></nav></div>
 
-<script src="content.js"></script>
-<script src="scene.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

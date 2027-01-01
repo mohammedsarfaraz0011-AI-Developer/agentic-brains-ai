@@ -1,11 +1,13 @@
 /* scene.js: the 3D world behind the page (raw WebGL2, no library).
    One full-screen shader paints the scenes, one point cloud flies through them.
-   app.js drives it through window.Scene.state. */
+   app.js drives it by writing to the exported state; this file only reads it. */
+import { CONTENT } from './content.js';
+
+export const state = { a: 0, b: 0, mix: 0, zoom: 0, warp: 0, brain: 1, px: 0, py: 0, dim: 0 };
+
 (() => {
   const canvas = document.getElementById('world');
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  const state = { a: 0, b: 0, mix: 0, zoom: 0, warp: 0, brain: 1, px: 0, py: 0, dim: 0 };
-  window.Scene = { state, ok: !!gl };
   if (!gl) { document.documentElement.classList.add('no-gl'); return; }
 
   const small = matchMedia('(max-width:760px)').matches;
@@ -160,8 +162,7 @@ void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.08,d); o=v
     gl.drawArrays(gl.POINTS, 0, N);
   }
   tex(0, 'media/night.webp', [16, 28, 66]);
-  const F = window.CONTENT?.films || {}; film(0, F.start, 0);
-  Scene.frame = frame;
+  film(0, CONTENT.films.start, 0);
   if (still) { addEventListener('scroll', () => requestAnimationFrame(() => requestAnimationFrame(() => frame())), { passive: true }); addEventListener('resize', () => frame()); setTimeout(frame, 60); }
   else (function loop(n) { if (!document.hidden) frame(n); requestAnimationFrame(loop); })(performance.now());
 })();

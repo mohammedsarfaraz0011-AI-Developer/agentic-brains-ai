@@ -5,7 +5,7 @@ Marketing site for Agentic Brains AI, an AI automation agency in Hyderabad. One 
 This file covers code, data and deployment. `DESIGN.md` covers everything visual: read it before touching `public/`.
 
 ## Status
-The frontend is finished. The repository still holds the old Node and Vercel backend (`server.js`, `api/`, `vercel.json`), kept only for porting. The sections below describe the target. Delete this section once the move is done.
+The Worker, the enquiry backend and the tests are built and work locally (phases 1 to 3 of `PROMPT.md`). Not live yet. Before launch: replace `domain.example` in `index.html`, `robots.txt` and `sitemap.xml`, and the Turnstile test site key in `content.js`. Delete this section after launch.
 
 ## Stack
 | Layer | Technology |
@@ -53,7 +53,7 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "agentic-brains-ai",
   "main": "./worker/index.js",
-  "compatibility_date": "SET TO THE DAY YOU CREATE THIS",
+  "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
   "assets": {
     "directory": "./public",
@@ -74,7 +74,7 @@ Add `routes` with `custom_domain: true` when the domain is known.
 1. Accept only `POST`, `application/json`, an `Origin` equal to the request's own origin, and a body of at most 20 KB. Count the real bytes, don't trust `Content-Length`.
 2. If the hidden `website` field is filled in, answer success and save nothing.
 3. Check `LEAD_LIMITER` with `CF-Connecting-IP`. Many mobile users share one address, so keep the limit loose. It is approximate and counted per location: Turnstile is the real protection. If the limiter itself errors, continue.
-4. Validate with the rules already in `lib/leads.js` (same lengths, same messages).
+4. Validate with `lib/validation.js`.
 5. Verify the Turnstile token with Cloudflare, including hostname and action. Do this after validation, because a token works once. If Turnstile is down, refuse politely and show the phone number.
 6. Save to Supabase. If this fails, answer 500 and stop.
 7. Answer 201 straight away.
@@ -83,7 +83,7 @@ Add `routes` with `custom_domain: true` when the domain is known.
 **Supabase is the source of truth.** HubSpot is where sales are managed. A HubSpot failure never loses a lead and never shows the visitor an error. Use a timeout on every outside call.
 
 ## Database
-Keep the existing `leads` table from `db/schema.sql`. `status` tracks the sale. `hubspot_sync_status` tracks the sync. Never mix them.
+`status` tracks the sale. `hubspot_sync_status` tracks the sync. Never mix them.
 
 Migration 1 creates the table. Migration 2 adds the sync columns:
 ```sql
@@ -109,7 +109,7 @@ revoke all on public.leads from anon, authenticated;
 grant select, insert, update on public.leads to service_role;
 ```
 
-**Keys:** use the new secret key (`sb_secret_...`), not `service_role`, which Supabase is retiring in early 2027. Send it in the `apikey` header only. The old `Authorization: Bearer` line in `lib/leads.js` must go, because the new key is not a JWT. Make its replacement a single `headers` function with a test.
+**Keys:** use the new secret key (`sb_secret_...`), not `service_role`, which Supabase is retiring in early 2027. Send it in the `apikey` header only. It is not a JWT, so never send it as `Authorization: Bearer`. `headers` in `lib/supabase.js` is the one place that sets it.
 
 `hubspot_sync_error` holds a short code and status only. Never store the full response or customer details there.
 
@@ -130,11 +130,11 @@ Base URL `https://api.hubapi.com`, `Authorization: Bearer <service key>`. Scopes
 The free plan allows 10 custom properties. These use 3.
 
 **Matching by email, one contact at a time:**
-1. `PATCH /crm/v3/objects/contacts/{email}?idProperty=email` with only the three `website_enquiry_*` properties. Encode the email. Never let the form overwrite the name, phone or company on an existing contact: anyone can type someone else's email.
-2. On 404, `POST /crm/v3/objects/contacts` with all the fields that have a value.
+1. `PATCH /crm/objects/2026-09/contacts/{email}?idProperty=email` with only the three `website_enquiry_*` properties. Encode the email. Never let the form overwrite the name, phone or company on an existing contact: anyone can type someone else's email.
+2. On 404, `POST /crm/objects/2026-09/contacts` with all the fields that have a value.
 3. On 409, someone created it in between: repeat step 1 once.
 
-Don't use batch upsert by email. HubSpot's docs limit it and developers report errors with it. Check whether a newer dated API version has replaced `v3` before you build.
+Don't use batch upsert by email. HubSpot's docs limit it and developers report errors with it. HubSpot now uses dated versions, each supported for 18 months, so move off `2026-09` before early 2028.
 
 No email means no HubSpot call: mark `skipped_missing_email`. Never match by phone or name. On 429 or 5xx, mark `failed` for the retry script. No deals are created yet.
 
@@ -145,7 +145,7 @@ No email means no HubSpot call: mark `skipped_missing_email`. Never match by pho
 | `HUBSPOT_SERVICE_KEY` | Worker secret, `.dev.vars` |
 | `TURNSTILE_SECRET_KEY` | Worker secret, `.dev.vars` |
 
-The Turnstile site key is public and sits in `public/content.js`. For local work use Cloudflare's test pair: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`. They must never reach production.
+The Turnstile site key is public and sits in `public/content.js`. For local work use Cloudflare's test pair: site key `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`. They must never reach production: the Worker accepts the test secret on localhost and `workers.dev` only.
 
 `.gitignore` covers `node_modules`, `.dev.vars*` (except the example), `.env*`, `.wrangler` and `data`.
 

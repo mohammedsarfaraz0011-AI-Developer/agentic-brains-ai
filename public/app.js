@@ -1,6 +1,9 @@
 /* app.js: fills the lists, runs the scroll story, animates the product screens, sends the form. */
+import { CONTENT as C } from './content.js';
+import { state as S } from './scene.js';
+
 (() => {
-  const C = window.CONTENT, S = window.Scene.state, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
   /* ---------- icons (own line set, 24px grid) ---------- */
@@ -66,7 +69,7 @@
   tick(); setInterval(tick, 20000);
   const rs = n => '₹' + Math.round(n).toLocaleString('en-IN'), calc = () => { const m = +$('#cm').value, p = +$('#cp').value, v = Math.max(0, +$('#cv').value || 0), b = m * 52 / 12 * p / 10;
     $('#cmo').textContent = m; $('#cpo').textContent = `${p} of 10`; $('#ct').textContent = rs(b * v); $('#cs').textContent = `${m} a week × 52 ÷ 12 = ${Math.round(m * 52 / 12)} a month. ${p} in 10 is about ${Math.round(b)} bookings at ${rs(v)}.`; };
-  $('#calc').addEventListener('input', calc); calc();
+  $('#calc').addEventListener('input', calc); $('#calc').addEventListener('submit', e => e.preventDefault()); calc();
 
   /* scroll-lit statement */
   const fill = $('#fill'); fill.innerHTML = fill.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' '); const words = $$('span', fill);
@@ -119,8 +122,23 @@
 
   /* ---------- enquiry form ---------- */
   const form = $('#lead'), note = $('#note'), send = $('#send');
-  const post = window.saveLead || (async d => { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Request failed'); });
+  const post = async d => { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Request failed'); };
   const say = (t, k = '') => { note.textContent = t; note.className = 'w note ' + k; };
+
+  /* spam check (Cloudflare Turnstile): loads when the form is near, and shows itself only if it needs the visitor */
+  const box = $('#check'), callUs = $('#callUs'), ts = { id: null, token: '', errors: 0 };
+  const blocked = on => { if (callUs.hidden === !on) return; callUs.hidden = !on; send.hidden = on; on ? say('The form is not available right now. Please call us instead.', 'bad') : say('We use these details only to reply to you.'); };
+  const ready = () => { const s = getComputedStyle(form), room = form.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    ts.id = window.turnstile.render(box, { sitekey: C.turnstile.siteKey, action: 'lead', appearance: 'interaction-only', theme: 'light', size: room < 300 ? 'compact' : 'flexible', 'response-field': false,
+      callback: t => { ts.token = t; ts.errors = 0; blocked(false); }, 'expired-callback': () => { ts.token = ''; },
+      'error-callback': () => { ts.token = ''; if (++ts.errors > 1) blocked(true); return true; }, 'unsupported-callback': () => blocked(true),
+      'before-interactive-callback': () => box.classList.add('on'), 'after-interactive-callback': () => box.classList.remove('on') }); };
+  new IntersectionObserver((e, o) => { if (!e.some(x => x.isIntersecting)) return; o.disconnect();
+    const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onload = () => { try { ready(); } catch (err) { console.error(err); blocked(true); } }; s.onerror = () => blocked(true); document.head.append(s); }, { rootMargin: '1200px' }).observe(form);
+  // the check normally finishes long before anyone presses send; if not, wait for it, unless it is waiting for the visitor
+  const token = async () => { for (let i = 0; i < 75 && !ts.token && !box.classList.contains('on') && !send.hidden; i++) await new Promise(r => setTimeout(r, 200)); return ts.token; };
+  const again = () => { ts.token = ''; box.classList.remove('on'); if (ts.id !== null) window.turnstile.reset(ts.id); };
+
   form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.removeAttribute('aria-invalid'); say('We use these details only to reply to you.'); } });
   form.addEventListener('submit', async e => {
     e.preventDefault(); const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
@@ -128,8 +146,9 @@
     check('#f-name', d.name.length > 1); check('#f-phone', d.phone.replace(/\D/g, '').length >= 8); check('#f-email', !d.email || /^\S+@\S+\.\S+$/.test(d.email));
     if (bad.length) { say(bad[0] === '#f-name' ? 'Please add your name.' : bad[0] === '#f-phone' ? 'Please add a phone number with at least 8 digits.' : 'That email address looks incomplete.', 'bad'); $(bad[0]).focus(); return; }
     d.page = location.pathname; send.disabled = true; say('Sending…');
-    try { await post(d); form.reset(); form.classList.add('sent'); const x = document.createElement('div'); x.className = 'done'; x.setAttribute('role', 'status'); const h = document.createElement('h3'); h.textContent = `Thank you, ${d.name.split(' ')[0]}.`; const q = document.createElement('p'); q.textContent = 'Your message has reached us. We will reply on the number you gave.'; x.append(h, q); form.append(x); }
-    catch (err) { say(`Your message was not sent. Please try again, or call ${C.contact.phone}.`, 'bad'); console.error(err); }
+    d.turnstileToken = await token(); if (!d.turnstileToken && box.classList.contains('on')) { send.disabled = false; say('Please complete the quick check above the button, then send again.', 'bad'); return; }
+    try { if (!d.turnstileToken) throw new Error('No spam check token'); await post(d); if (ts.id !== null) window.turnstile.remove(ts.id); form.reset(); form.classList.add('sent'); const x = document.createElement('div'); x.className = 'done'; x.setAttribute('role', 'status'); const h = document.createElement('h3'); h.textContent = `Thank you, ${d.name.split(' ')[0]}.`; const q = document.createElement('p'); q.textContent = 'Your message has reached us. We will reply on the number you gave.'; x.append(h, q); form.append(x); }
+    catch (err) { again(); say(`Your message was not sent. Please try again, or call ${C.contact.phone}.`, 'bad'); console.error(err); }
     finally { send.disabled = false; }
   });
 })();

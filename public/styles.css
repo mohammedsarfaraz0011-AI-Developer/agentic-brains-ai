@@ -156,3 +156,6 @@ footer{background:#000;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:cen
 .reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,70px)}.reads h3{font-size:clamp(21px,1.8vw,27px);line-height:1.2;font-weight:480;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}.reads p{color:#c9c2b6}
 @media(max-width:860px){.plist,.reads,.how,.how ol,.how ul{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.brand{gap:7px}.brand b{font-size:17px}.brand svg{width:28px}.nav .btn:last-child{padding:0 14px}.nav .btn:last-child svg{display:none}.nav .phone svg{display:block}}
+
+/* spam check: outside the layout until it needs the visitor */
+#lead{position:relative}#lead [hidden]{display:none}.check{position:absolute;inset:auto 0 0}.check.on{position:static;grid-column:1/-1}

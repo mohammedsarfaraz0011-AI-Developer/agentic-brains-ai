@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars and fill it in yourself. Never commit .dev.vars or paste a key into a chat.
+# For local work, Turnstile has an official test secret: 1x0000000000000000000000000000000AA
+SUPABASE_URL=
+SUPABASE_SECRET_KEY=
+HUBSPOT_SERVICE_KEY=
+TURNSTILE_SECRET_KEY=
