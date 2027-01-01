@@ -130,7 +130,7 @@ import { state as S } from './scene.js';
   const box = $('#check'), callUs = $('#callUs'), ts = { id: null, token: '', errors: 0 };
   const blocked = on => { if (callUs.hidden === !on) return; callUs.hidden = !on; send.hidden = on; on ? say('The form is not available right now. Please call us instead.', 'bad') : say('We use these details only to reply to you.'); };
   const ready = () => { const s = getComputedStyle(form), room = form.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-    ts.id = window.turnstile.render(box, { sitekey: C.turnstile.siteKey, action: 'lead', appearance: 'interaction-only', theme: 'light', size: room < 300 ? 'compact' : 'flexible', 'response-field': false,
+    ts.id = window.turnstile.render(box, { sitekey: location.hostname === 'localhost' ? C.turnstile.testSiteKey : C.turnstile.siteKey, action: 'lead', appearance: 'interaction-only', theme: 'light', size: room < 300 ? 'compact' : 'flexible', 'response-field': false,
       callback: t => { ts.token = t; ts.errors = 0; blocked(false); }, 'expired-callback': () => { ts.token = ''; },
       'error-callback': () => { ts.token = ''; if (++ts.errors > 1) blocked(true); return true; }, 'unsupported-callback': () => blocked(true),
       'before-interactive-callback': () => box.classList.add('on'), 'after-interactive-callback': () => box.classList.remove('on') }); };
