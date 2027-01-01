@@ -36,6 +36,7 @@ Run the files in `db/migrations/` in number order on a new Supabase project. In 
 |---|---|
 | `npm run dev` | Runs the site and the API on your computer |
 | `npm test` | Runs the tests. No keys or network needed |
+| `npm run build:pages` | Writes the words into the HTML so search engines and AI assistants can read them. Run it after changing `public/content.js` or `scripts/pages.js` |
 | `npm run retry:hubspot` | Resends enquiries that did not reach HubSpot. Safe to run twice |
 | `npm run deploy` | Puts the site live |
 

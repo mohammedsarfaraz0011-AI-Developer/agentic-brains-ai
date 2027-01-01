@@ -1,0 +1,70 @@
+# Agentic Brains AI
+
+> Agentic Brains AI is an AI automation agency in Hyderabad, India. It builds AI agents that answer customers on WhatsApp, book appointments, follow up with leads, create content and process invoices.
+
+- Based in: Hyderabad, Telangana, India
+- Works with: businesses across India, and remote projects from the US, UK and Australia
+- Languages: English, Hindi, Telugu and Hinglish
+- Contact: agenticbrainsai@gmail.com, +918297273130
+
+## Pages
+
+- [Home](https://agenticbrainsai.com/): every product, service, industry and answer on one page
+- [WhatsApp AI Assistant](https://agenticbrainsai.com/whatsapp-ai-assistant): An AI assistant on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.
+- [AI booking for clinics](https://agenticbrainsai.com/ai-appointment-booking-for-clinics): WhatsApp appointment booking for dental and medical clinics. Patients book, move or cancel by message, and reminders go out on time. Built in Hyderabad.
+- [WhatsApp booking for salons](https://agenticbrainsai.com/whatsapp-booking-for-salons): An AI assistant that books salon appointments on WhatsApp, matches the stylist and the time, sends reminders and invites customers back. Built in Hyderabad.
+- [Real estate lead automation](https://agenticbrainsai.com/real-estate-lead-automation): AI agents that reply to property enquiries, ask budget and location, rank buyers and book site visits. For real estate teams in Hyderabad and across India.
+- [n8n automation](https://agenticbrainsai.com/n8n-automation-agency): n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working across India and remotely overseas.
+- [About and facts](https://agenticbrainsai.com/about): The facts about Agentic Brains AI: what we build, who we work with, where we are based, the languages and tools we support, and how to reach us.
+
+## Services
+
+- Lead generation: Finds businesses and buyers that fit your customer profile, from ads, forms, listings and outreach.
+- Lead qualification and routing: Asks the right questions, scores the answer and sends the lead to the right person.
+- Lead enrichment: Fills in missing company, role and contact details before anyone picks up the phone.
+- Customer support: Answers common questions on WhatsApp and your website, and hands over to your team when needed.
+- Invoice processing: Reads invoices, checks the figures, updates your sheet or accounts and sends payment reminders.
+- Marketing and social media automation: Plans, queues and publishes posts, and syncs Meta lead ads to your CRM.
+- Content creation: Drafts posts, images, videos and blogs in the way your brand already speaks.
+- Performance marketing: Runs the repetitive side of ad campaigns: reports, budget checks and lead follow-up.
+- UGC AI ads: Creator-style video ads made with AI: script, presenter, product shots and captions.
+- Website development: Fast websites with forms, chat and booking wired to your automations from day one.
+- Sales pipeline automation: Moves every deal forward with reminders, follow-ups and a pipeline that updates itself.
+
+## Questions and answers
+
+### What does Agentic Brains AI do?
+
+We build AI agents and automations that take over repeated work in your business: answering messages, booking, following up, finding leads, making content and processing invoices.
+
+### What is included in the WhatsApp AI Assistant?
+
+It replies to customers on WhatsApp, answers questions from information you have approved, books, moves and cancels appointments, sends reminders and follows up afterwards. When it is not sure, it hands the chat to your team.
+
+### Can I see it working before I decide?
+
+Yes. We set up a live demo using your own business details, so you can message it yourself first.
+
+### What happens when the AI does not know the answer?
+
+It says so and connects the customer to your team. It is told to use only the information you have approved.
+
+### Which languages can it speak?
+
+We build for English, Hindi, Telugu and Hinglish. Tell us if your customers use another language.
+
+### Will it work with the tools I already use?
+
+Usually, yes. We connect WhatsApp, Google Calendar, Sheets, Airtable, Zoho, Razorpay and most tools with an API.
+
+### Do you work outside Hyderabad?
+
+Yes. We are based in Hyderabad and take on projects across India, and remotely from the US, UK and Australia.
+
+### How much does it cost?
+
+It depends on how many jobs the agent does and which tools it connects to. Tell us what you want to automate and we reply with a short plan that includes the cost.
+
+### What about my customers’ data?
+
+We collect only what the job needs and design each system with India’s DPDP Act 2023 in mind.

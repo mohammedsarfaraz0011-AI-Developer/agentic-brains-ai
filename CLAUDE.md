@@ -5,7 +5,7 @@ Marketing site for Agentic Brains AI, an AI automation agency in Hyderabad. One 
 This file covers code, data and deployment. `DESIGN.md` covers everything visual: read it before touching `public/`.
 
 ## Status
-Live at `https://agenticbrainsai.com` on Cloudflare; `www` redirects to it. The form saves to Supabase. Still to do: confirm one enquiry reaches HubSpot, and connect the GitHub repository to Cloudflare so that a push to `main` deploys (until then, run `npm run deploy`). Delete this section once those are done.
+Live at `https://agenticbrainsai.com` on Cloudflare; `www` redirects to it. The form saves to Supabase. Enquiries sync to HubSpot. Still to do: connect the GitHub repository to Cloudflare so that a push to `main` deploys (until then, run `npm run deploy`). Delete this section once that is done.
 
 ## Stack
 | Layer | Technology |
@@ -24,6 +24,7 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
 ## Commands
 - `npm run dev`: `wrangler dev`, the site and API together
 - `npm test`: `node --test`, no network or real keys needed
+- `npm run build:pages`: writes the words into the HTML for search engines. Run it after any change to `content.js` or `scripts/pages.js`, or `npm test` fails
 - `npm run retry:hubspot`: resend leads marked `pending` or `failed`
 - `npm run deploy`: `wrangler deploy`. Normally a push to `main` deploys instead.
 
@@ -37,6 +38,8 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
 | `public/scene.js` | WebGL2 scenes, star flight, particle brain |
 | `public/app.js` | Fills lists, header, scroll story, product screens, form |
 | `public/_headers` | Security and cache headers for static files |
+| `scripts/pages.js` | Words on the search pages (`/whatsapp-ai-assistant`, `/about` and so on) |
+| `scripts/build-pages.js` | Writes those pages, the lists in `index.html`, structured data, `sitemap.xml` and `llms.txt` |
 | `worker/index.js` | Sends `/api/lead` to its route, answers other `/api/*` with a JSON 404 |
 | `worker/routes/lead.js` | The enquiry flow |
 | `lib/validation.js` | Cleans and checks the form fields |
@@ -169,6 +172,7 @@ Use the version that appears only when it needs the visitor, so the design stays
 - `app.js` writes to `Scene.state` and `scene.js` only reads it. Keep that one-way flow when converting to modules.
 
 ## Common jobs
+- **New search page:** add it to `scripts/pages.js`, set `UPDATED`, then run `npm run build:pages`. Write one only when it answers a different question, never the same text with another city or trade swapped in. Do not edit the generated HTML by hand. Link it from the home page text too (an industry's last item in `content.js`), not only from the footer. Overseas work is described as projects we take on, never as clients, until there is a client to name.
 - **Header:** built from `menu` in `content.js`.
 - **Social links:** fill `social` in `content.js`. Empty ones stay hidden.
 - **Client story:** add to `clientStories` in `content.js`. Real clients only, with written permission.

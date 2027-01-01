@@ -45,8 +45,8 @@ import { state as S } from './scene.js';
   /* industries tabs */
   const tabs = $('#tabs'), panel = $('#panel');
   tabs.innerHTML = C.industries.map((x, i) => `<button role="tab" id="tab${i}" aria-controls="panel" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${x[0]}</button>`).join('');
-  const show = i => { const [, ic, d, flow] = C.industries[i]; $$('button', tabs).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', 'tab' + i); panel.innerHTML = `${icon(ic)}<p>${d}</p><ol>${flow.map(f => `<li>${f}</li>`).join('')}</ol>`; };
+  const show = i => { const [, ic, d, flow, more] = C.industries[i]; $$('button', tabs).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 'tab' + i); panel.innerHTML = `${icon(ic)}<p>${d}</p><ol>${flow.map(f => `<li>${f}</li>`).join('')}</ol>${more ? `<a class="go" href="${more[1]}">${more[0]} ${icon('arrow')}</a>` : ''}`; };
   tabs.addEventListener('click', e => { const i = $$('button', tabs).indexOf(e.target); if (i >= 0) show(i); });
   tabs.addEventListener('keydown', e => { const b = $$('button', tabs), i = b.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d && i >= 0) { e.preventDefault(); const n = (i + d + b.length) % b.length; show(n); b[n].focus(); } });
   show(0);
@@ -120,6 +120,8 @@ import { state as S } from './scene.js';
   $$('[data-wa]').forEach(a => { a.href = C.contact.whatsapp; });
   // contact links should land on the form, not on the sky above it
   $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('.reach').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#contact'); }));
+  // the other pages link to /#plan, the form itself: go there again once the lists above it have their final height
+  if (location.hash === '#plan') { const go = () => $('#plan').scrollIntoView({ behavior: 'instant', block: 'start' }); go(); addEventListener('load', () => { go(); setTimeout(go, 300); }, { once: true }); }
 
   /* ---------- enquiry form ---------- */
   const form = $('#lead'), note = $('#note'), send = $('#send');
