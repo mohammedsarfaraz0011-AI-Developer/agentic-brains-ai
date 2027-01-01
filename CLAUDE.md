@@ -5,7 +5,7 @@ Marketing site for Agentic Brains AI, an AI automation agency in Hyderabad. One 
 This file covers code, data and deployment. `DESIGN.md` covers everything visual: read it before touching `public/`.
 
 ## Status
-Live at `https://agenticbrainsai.com` on Cloudflare; `www` redirects to it. The form saves to Supabase. Still to do: confirm one enquiry reaches HubSpot, and connect the GitHub repository to Cloudflare so that a push to `main` deploys (until then, run `npm run deploy`). Delete this section once those are done.
+Live at `https://agenticbrainsai.com` on Cloudflare; `www` redirects to it. The form saves to Supabase. Enquiries sync to HubSpot. Still to do: connect the GitHub repository to Cloudflare so that a push to `main` deploys (until then, run `npm run deploy`). Delete this section once that is done.
 
 ## Stack
 | Layer | Technology |
@@ -172,7 +172,7 @@ Use the version that appears only when it needs the visitor, so the design stays
 - `app.js` writes to `Scene.state` and `scene.js` only reads it. Keep that one-way flow when converting to modules.
 
 ## Common jobs
-- **New search page:** add it to `scripts/pages.js`, set `UPDATED`, then run `npm run build:pages`. Write one only when it answers a different question, never the same text with another city or trade swapped in. Do not edit the generated HTML by hand.
+- **New search page:** add it to `scripts/pages.js`, set `UPDATED`, then run `npm run build:pages`. Write one only when it answers a different question, never the same text with another city or trade swapped in. Do not edit the generated HTML by hand. Link it from the home page text too (an industry's last item in `content.js`), not only from the footer. Overseas work is described as projects we take on, never as clients, until there is a client to name.
 - **Header:** built from `menu` in `content.js`.
 - **Social links:** fill `social` in `content.js`. Empty ones stay hidden.
 - **Client story:** add to `clientStories` in `content.js`. Real clients only, with written permission.

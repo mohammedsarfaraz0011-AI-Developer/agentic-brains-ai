@@ -181,3 +181,4 @@ footer{background:#000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0
 .tw{overflow-x:auto}.tw table{width:100%;border-collapse:collapse;text-align:left}.tw th,.tw td{padding:13px 18px 13px 0;border-bottom:1px solid #14110c2e;vertical-align:top;overflow-wrap:break-word}.tw th{font-weight:600}.tw thead th{color:#8a5a08}
 .lpfaq{padding-top:0}.lpnext h2+p{margin-top:16px;color:#d6cfc3}
 @media(max-width:860px){.lpbody section,.lpbody ol{grid-template-columns:minmax(0,1fr)}}
+.lpbody .next{gap:0}.lpbody .next a{display:inline-block;padding:10px 0;text-underline-offset:4px}.lpbody .next li::before{top:1.15em}

@@ -30,3 +30,11 @@ test('links between pages and to files work', () => {
     if (hash) assert.ok(ids.has(hash), `${name} links to ${href}`);
   }
 });
+test('titles and descriptions fit in a search result, and every search page is linked from text on another page', () => {
+  for (const [name, html] of pages) {
+    const title = html.match(/<title>(.+?)<\/title>/)[1], desc = html.match(/<meta name="description" content="(.+?)">/)[1];
+    assert.ok(title.length <= 65, `${name} title is ${title.length}`); assert.ok(desc.length >= 70 && desc.length <= 160, `${name} description is ${desc.length}`);
+  }
+  const body = pages.map(([n, h]) => [n, h.slice(0, h.indexOf('<footer'))]);
+  for (const [name] of pages) if (!/^(index|about)/.test(name)) assert.ok(body.some(([n, h]) => n !== name && h.includes(`href="/${name.replace('.html', '')}"`)), `nothing links to ${name}`);
+});

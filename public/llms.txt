@@ -3,7 +3,7 @@
 > Agentic Brains AI is an AI automation agency in Hyderabad, India. It builds AI agents that answer customers on WhatsApp, book appointments, follow up with leads, create content and process invoices.
 
 - Based in: Hyderabad, Telangana, India
-- Works with: businesses across India, and clients in the US, UK and Australia
+- Works with: businesses across India, and remote projects from the US, UK and Australia
 - Languages: English, Hindi, Telugu and Hinglish
 - Contact: agenticbrainsai@gmail.com, +918297273130
 
@@ -12,8 +12,9 @@
 - [Home](https://agenticbrainsai.com/): every product, service, industry and answer on one page
 - [WhatsApp AI Assistant](https://agenticbrainsai.com/whatsapp-ai-assistant): An AI assistant on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.
 - [AI booking for clinics](https://agenticbrainsai.com/ai-appointment-booking-for-clinics): WhatsApp appointment booking for dental and medical clinics. Patients book, move or cancel by message, and reminders go out on time. Built in Hyderabad.
+- [WhatsApp booking for salons](https://agenticbrainsai.com/whatsapp-booking-for-salons): An AI assistant that books salon appointments on WhatsApp, matches the stylist and the time, sends reminders and invites customers back. Built in Hyderabad.
 - [Real estate lead automation](https://agenticbrainsai.com/real-estate-lead-automation): AI agents that reply to property enquiries, ask budget and location, rank buyers and book site visits. For real estate teams in Hyderabad and across India.
-- [n8n automation](https://agenticbrainsai.com/n8n-automation-agency): n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working with India, the US, UK and Australia.
+- [n8n automation](https://agenticbrainsai.com/n8n-automation-agency): n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working across India and remotely overseas.
 - [About and facts](https://agenticbrainsai.com/about): The facts about Agentic Brains AI: what we build, who we work with, where we are based, the languages and tools we support, and how to reach us.
 
 ## Services
@@ -38,7 +39,7 @@ We build AI agents and automations that take over repeated work in your business
 
 ### What is included in the WhatsApp AI Assistant?
 
-Replies to customers, booking, reminders and follow-up.
+It replies to customers on WhatsApp, answers questions from information you have approved, books, moves and cancels appointments, sends reminders and follows up afterwards. When it is not sure, it hands the chat to your team.
 
 ### Can I see it working before I decide?
 
@@ -58,7 +59,11 @@ Usually, yes. We connect WhatsApp, Google Calendar, Sheets, Airtable, Zoho, Razo
 
 ### Do you work outside Hyderabad?
 
-Yes. We work with businesses across India and with clients in the US, UK and Australia.
+Yes. We are based in Hyderabad and take on projects across India, and remotely from the US, UK and Australia.
+
+### How much does it cost?
+
+It depends on how many jobs the agent does and which tools it connects to. Tell us what you want to automate and we reply with a short plan that includes the cost.
 
 ### What about my customers’ data?
 

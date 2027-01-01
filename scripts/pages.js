@@ -1,11 +1,13 @@
 // scripts/pages.js: the words on the search pages. Run `npm run build:pages` after a change.
 // Same rules as content.js: no invented clients, results or numbers, and no prices.
 // A section is { h, p: [paragraphs], list: [items], steps: [[title, text]], table: { head, rows } }.
+// `related` lists the slugs to link from the page text, with a reason to read each one.
 export const UPDATED = '2027-01-02'; // change this when the words change: it goes into sitemap.xml
 
 export const PAGES = [
   {
-    slug: 'whatsapp-ai-assistant', nav: 'WhatsApp AI Assistant', service: 'WhatsApp AI Assistant',
+    slug: 'whatsapp-ai-assistant', related: [['ai-appointment-booking-for-clinics','How a clinic uses it, and what should always go to staff'],['whatsapp-booking-for-salons','How a salon uses it for bookings and repeat visits'],['n8n-automation-agency','The workflow tool we often build it with']],
+    nav: 'WhatsApp AI Assistant', service: 'WhatsApp AI Assistant',
     title: 'WhatsApp AI Assistant for Indian Businesses | Agentic Brains AI',
     description: 'An AI assistant on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.',
     h1: 'WhatsApp AI Assistant for appointment-based businesses',
@@ -13,7 +15,7 @@ export const PAGES = [
     sections: [
       { h: 'What does a WhatsApp AI Assistant do?', p: ['It covers the front-desk work that repeats all day, at any hour:'], list: [
         'Answers questions about your services, timings and rules, using only information you have approved.',
-        'Checks the calendar before it offers a time, so two people never get the same slot.',
+        'Checks the calendar before it offers a time, so customers only see slots that are free.',
         'Books, moves and cancels appointments inside the chat.',
         'Sends a reminder before the visit and a follow-up after it.',
         'Saves the customer’s name, need and preferences to your customer list.',
@@ -39,8 +41,9 @@ export const PAGES = [
     ],
   },
   {
-    slug: 'ai-appointment-booking-for-clinics', nav: 'AI booking for clinics', service: 'AI appointment booking for clinics',
-    title: 'AI Appointment Booking for Clinics in Hyderabad | Agentic Brains AI',
+    slug: 'ai-appointment-booking-for-clinics', related: [['whatsapp-ai-assistant','Everything the assistant does, and how it differs from a menu chatbot'],['n8n-automation-agency','How the workflows behind it are built and kept reliable']],
+    nav: 'AI booking for clinics', service: 'AI appointment booking for clinics',
+    title: 'AI Appointment Booking for Clinics in Hyderabad',
     description: 'WhatsApp appointment booking for dental and medical clinics. Patients book, move or cancel by message, and reminders go out on time. Built in Hyderabad.',
     h1: 'AI appointment booking on WhatsApp for clinics',
     answer: 'AI appointment booking lets a patient book, move or cancel a visit by sending a normal WhatsApp message. The agent checks the doctor’s calendar, offers free slots, confirms the booking and sends a reminder. Agentic Brains AI, based in Hyderabad, has built a working clinic system that does this and alerts staff when a person is needed.',
@@ -64,7 +67,38 @@ export const PAGES = [
     ],
   },
   {
-    slug: 'real-estate-lead-automation', nav: 'Real estate lead automation', service: 'Real estate lead automation',
+    slug: 'whatsapp-booking-for-salons', related: [['whatsapp-ai-assistant', 'Everything the assistant does, and how it differs from a menu chatbot'], ['ai-appointment-booking-for-clinics', 'The same idea for dental, skin and medical clinics']],
+    nav: 'WhatsApp booking for salons', service: 'WhatsApp booking for salons',
+    title: 'WhatsApp Booking for Salons in India | Agentic Brains AI',
+    description: 'An AI assistant that books salon appointments on WhatsApp, matches the stylist and the time, sends reminders and invites customers back. Built in Hyderabad.',
+    h1: 'WhatsApp appointment booking for salons',
+    answer: 'WhatsApp booking for salons lets a customer ask for a service in a normal message and get a confirmed time with the right stylist. An AI assistant checks the calendar, books the slot, sends a reminder and invites the customer back later. Agentic Brains AI builds it in Hyderabad for salons across India.',
+    sections: [
+      { h: 'Why do salons lose bookings on WhatsApp?', p: ['Messages come in while every stylist is with a customer, and in the evening after closing. “Haircut and colour today?” is a question with a short life. If nobody replies, the customer asks the next salon.'] },
+      { h: 'What happens when a customer sends a message?', steps: [
+        ['The customer asks', '“Haircut and colour today?”'],
+        ['The assistant checks', 'It works out how long the services take and looks for a stylist who is free.'],
+        ['It books', 'The customer picks a time, and the stylist and slot are confirmed in the chat.'],
+        ['It follows up', 'A reminder goes out before the visit, and a nudge when it is time to return.']] },
+      { h: 'What does the assistant need to know about your salon?', p: ['We collect this with you before the demo:'], list: [
+        'Your services, and how long each one takes.', 'Which stylist does which service, and their working days.', 'Your opening hours, holidays and rules for late arrivals and cancellations.', 'How many weeks after each service a customer usually comes back.', 'Which questions should always go to a person, such as skin reactions, complaints and bridal packages.'] },
+      { h: 'Is a booking app or an assistant better for a salon?', p: ['If your customers already book happily through an app or a link, keep it. An assistant helps when most of them prefer to write on WhatsApp, ask questions first, or change their mind about the time.'],
+        table: { head: ['', 'Booking app or link', 'WhatsApp assistant'], rows: [
+          ['Customer does', 'Opens a page and picks from a list', 'Sends a normal message'],
+          ['Questions before booking', 'Calls or messages you separately', 'Answered in the same chat'],
+          ['Changing the time', 'Finds the booking and edits it', 'Writes “Can I come at 5?”'],
+          ['Good fit', 'Customers who like to self-serve', 'Customers who already message you']] } },
+    ],
+    faq: [
+      ['Can customers ask for a particular stylist?', 'Yes. The assistant checks that stylist’s calendar and offers the times that are free, or suggests someone else if the customer is happy with that.'],
+      ['Can it remind customers to come back?', 'Yes. You decide how long after each service the message goes out. Customers should agree to these messages first, and can ask to stop at any time.'],
+      ['Does it work in Telugu and Hindi?', 'Yes. We build for English, Hindi, Telugu and Hinglish.'],
+      ['Can I keep my current WhatsApp number?', 'Often, yes. It depends on how the number is registered today, so we check that with you before the setup.'],
+    ],
+  },
+  {
+    slug: 'real-estate-lead-automation', related: [['whatsapp-ai-assistant','How the assistant replies and books on WhatsApp'],['n8n-automation-agency','The lead generation engine we built, and how it avoids duplicates']],
+    nav: 'Real estate lead automation', service: 'Real estate lead automation',
     title: 'Real Estate Lead Automation on WhatsApp | Agentic Brains AI',
     description: 'AI agents that reply to property enquiries, ask budget and location, rank buyers and book site visits. For real estate teams in Hyderabad and across India.',
     h1: 'Real estate lead automation, from enquiry to site visit',
@@ -87,11 +121,12 @@ export const PAGES = [
     ],
   },
   {
-    slug: 'n8n-automation-agency', nav: 'n8n automation', service: 'n8n workflow automation',
+    slug: 'n8n-automation-agency', related: [['whatsapp-ai-assistant','A WhatsApp assistant that replies, books and follows up'],['real-estate-lead-automation','Lead capture, ranking and site visits for property teams']],
+    nav: 'n8n automation', service: 'n8n workflow automation',
     title: 'n8n Automation Agency in India | Agentic Brains AI',
-    description: 'n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working with India, the US, UK and Australia.',
+    description: 'n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working across India and remotely overseas.',
     h1: 'n8n automation agency in Hyderabad, India',
-    answer: 'Agentic Brains AI is an n8n automation agency in Hyderabad, India. We design and build n8n workflows and AI agents for lead generation, appointment booking, customer support, invoice processing and reporting. We work with businesses across India and with clients in the US, UK and Australia.',
+    answer: 'Agentic Brains AI is an n8n automation agency in Hyderabad, India. We design and build n8n workflows and AI agents for lead generation, appointment booking, customer support, invoice processing and reporting. We take on projects across India, and remotely from the US, UK and Australia.',
     sections: [
       { h: 'What can you automate with n8n?', p: ['n8n is a workflow tool that links your apps and AI models, so a job can run from start to finish without copying and pasting. Good first jobs:'], list: [
         'Lead capture, enrichment, scoring and routing into your CRM.', 'WhatsApp replies, booking, reminders and follow-up.', 'Reading invoices, checking the figures and updating your sheet or accounts.', 'Customer support answered from your own documents.', 'Regular ad and sales reports sent to your team.'] },
@@ -102,7 +137,7 @@ export const PAGES = [
     ],
     faq: [
       ['Which tools do you connect with n8n?', 'WhatsApp Cloud API, Airtable, Zoho, Google Calendar, Google Sheets, Razorpay, Supabase, Postgres and Meta Ads, along with most tools that have an API.'],
-      ['Do you work with clients outside India?', 'Yes. We work with clients in the US, UK and Australia as well as across India.'],
+      ['Do you work with clients outside India?', 'Yes. n8n work is done remotely, so we take on projects from the US, UK and Australia as well as across India.'],
       ['Do you only use n8n?', 'No. We also build agents in Python with LangGraph and LangChain when a job needs more control than a workflow tool gives.'],
       ['How do we start?', 'Tell us the one job that costs you the most time. We reply with a short plan: what to automate first, what it needs and what it costs.'],
     ],
@@ -116,7 +151,7 @@ export const PAGES = [
     sections: [
       { h: 'Key facts', table: { head: ['Fact', 'Detail'], rows: [
         ['Name', 'Agentic Brains AI'], ['What it is', 'AI automation agency'], ['Based in', 'Hyderabad, Telangana, India'], ['Address', '9-4-51/35/20, IAS Colony, Hakimpet, Hyderabad, Telangana 500008'],
-        ['Works with', 'Businesses across India, and clients in the US, UK and Australia'],
+        ['Works with', 'Businesses across India, and remote projects from the US, UK and Australia'],
         ['Main product', 'WhatsApp AI Assistant: replies, booking, reminders and follow-up'],
         ['Other agents', 'Lead generation, sales, content, marketing and knowledge agents'],
         ['In development', 'QR restaurant ordering'],

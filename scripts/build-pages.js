@@ -23,7 +23,7 @@ const org = {
   areaServed: ['India', 'United States', 'United Kingdom', 'Australia'].map(name => ({ '@type': 'Country', name })),
   knowsLanguage: ['en', 'hi', 'te'], sameAs: Object.values(C.social).filter(Boolean),
   knowsAbout: ['AI agents', 'WhatsApp automation', 'Appointment booking automation', 'Lead generation automation', 'n8n', 'LangGraph'],
-  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: C.contact.phoneIntl, email: C.contact.email, availableLanguage: ['English', 'Hindi', 'Telugu'] },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: C.contact.phoneIntl, email: C.contact.email },
 };
 const website = { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: NAME, inLanguage: 'en', publisher: { '@id': ORG } };
 const faqLd = (url, faq) => ({ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
@@ -44,7 +44,7 @@ const blocks = {
   outcomes: C.outcomes.map(t => `<li>${esc(t)}</li>`).join(''),
   plist: C.products.map(([, t, d, h]) => `<li><a href="${h}"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a></li>`).join(''),
   svc: C.services.map(([, t, d], n) => `<li id="svc-${n}"><a href="#contact"><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a></li>`).join(''),
-  panel: C.industries.map(([t, , d]) => `<h3>${esc(t)}</h3><p>${esc(d)}</p>`).join(''),
+  panel: C.industries.map(([t, , d, , more]) => `<h3>${esc(t)}</h3><p>${esc(d)}</p>${more ? `<a class="go" href="${more[1]}">${esc(more[0])}</a>` : ''}`).join(''),
   builds: C.builds.map(b => `<article><div><h3>${esc(b.title)}</h3><p class="tags">${b.tags.map(t => `<mark>${esc(t)}</mark>`).join('')}</p></div>${[['The problem', b.problem], ['What we built', b.built], ['What it does', b.does]].map(([h, t]) => `<div><h4>${h}</h4><p>${esc(t)}</p></div>`).join('')}</article>`).join(''),
   stack: C.stack.map(t => `<li>${esc(t)}</li>`).join(''),
   how: pair(C.how, 'h4'), rules: pair(C.rules, 'h4'),
@@ -102,6 +102,7 @@ function page(p) {
 <meta property="og:image" content="${SITE}/media/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lake at night with a glowing brain of light above the water and the word Tireless around it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/media/logo.png">
@@ -125,7 +126,7 @@ ${ld(graph)}
   <p class="acts"><a class="btn" href="/#plan">See a live demo ${ARROW}</a><a class="text" href="${tel}">Call 82972 73130</a></p>
 </section>
 <div class="paper lpbody">
-${p.sections.map(section).join('\n')}
+${p.sections.map(section).join('\n')}${p.related ? `\n<section><h2>Read next</h2><div><ul class="next">${p.related.map(([s, why]) => `<li><a href="/${s}">${esc(PAGES.find(x => x.slug === s).nav)}</a>: ${esc(why)}.</li>`).join('')}</ul></div></section>` : ''}
 </div>
 ${p.faq.length ? `<section class="paper faq lpfaq"><header><h2>Common questions</h2></header><div>${p.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}${PLUS}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>` : ''}
 <section class="black lpnext">
@@ -154,7 +155,7 @@ const llms = `# ${NAME}
 > ${DESC}
 
 - Based in: Hyderabad, Telangana, India
-- Works with: businesses across India, and clients in the US, UK and Australia
+- Works with: businesses across India, and remote projects from the US, UK and Australia
 - Languages: English, Hindi, Telugu and Hinglish
 - Contact: ${C.contact.email}, ${C.contact.phoneIntl}
 

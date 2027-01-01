@@ -77,6 +77,9 @@ Large means light, small means heavier. Nothing below 13px. One gold phrase per 
 - **Status chip:** green for done, orange for needs attention, sand for neutral.
 - **Icons:** own set, 24px grid, 1.6px line, round ends. In `app.js` as `I`. Do not mix in another set.
 
+## Search pages
+`/whatsapp-ai-assistant`, `/about` and the others share one layout: black head with a breadcrumb, heading and a short answer, paper body with the question on the left and the answer on the right, then questions, a closing call to action and the footer. No scenes, no scripts. Words are in `scripts/pages.js`.
+
 ## Motion
 - Scroll is the timeline: ring opens, brain bursts into stars, camera passes through into amber.
 - Screens start leaning back 24° and 46px low, and settle flat as they reach the upper third.
