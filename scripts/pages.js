@@ -5,21 +5,21 @@ export const UPDATED = '2027-01-02'; // change this when the words change: it go
 
 export const PAGES = [
   {
-    slug: 'whatsapp-ai-receptionist', nav: 'WhatsApp AI receptionist', service: 'WhatsApp AI receptionist',
-    title: 'WhatsApp AI Receptionist for Indian Businesses | Agentic Brains AI',
-    description: 'An AI receptionist on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.',
-    h1: 'WhatsApp AI receptionist for appointment-based businesses',
-    answer: 'A WhatsApp AI receptionist is an AI agent that answers your customers on WhatsApp, checks your calendar, books the slot, sends reminders and follows up afterwards. Agentic Brains AI builds them in Hyderabad for clinics, salons, gyms, real estate teams and travel businesses. It hands over to your team when it is not sure.',
+    slug: 'whatsapp-ai-assistant', nav: 'WhatsApp AI Assistant', service: 'WhatsApp AI Assistant',
+    title: 'WhatsApp AI Assistant for Indian Businesses | Agentic Brains AI',
+    description: 'An AI assistant on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.',
+    h1: 'WhatsApp AI Assistant for appointment-based businesses',
+    answer: 'A WhatsApp AI Assistant, also called an AI receptionist, answers your customers on WhatsApp, checks your calendar, books the slot, sends reminders and follows up afterwards. Agentic Brains AI builds them in Hyderabad for clinics, salons, gyms, real estate teams and travel businesses. It hands over to your team when it is not sure.',
     sections: [
-      { h: 'What does a WhatsApp AI receptionist do?', p: ['It covers the front-desk work that repeats all day, at any hour:'], list: [
+      { h: 'What does a WhatsApp AI Assistant do?', p: ['It covers the front-desk work that repeats all day, at any hour:'], list: [
         'Answers questions about your services, timings and rules, using only information you have approved.',
         'Checks the calendar before it offers a time, so two people never get the same slot.',
         'Books, moves and cancels appointments inside the chat.',
         'Sends a reminder before the visit and a follow-up after it.',
         'Saves the customer’s name, need and preferences to your customer list.',
         'Brings in a person when a message is sensitive, unclear or outside what it knows.'] },
-      { h: 'How is it different from a menu chatbot?', p: ['A menu chatbot makes the customer choose from fixed buttons. An AI receptionist reads a normal message, such as “Saturday 11 free hai kya?”, and acts on it. If your customers only ever need two or three fixed options, a menu is simpler and is the better choice.'],
-        table: { head: ['', 'Menu chatbot', 'AI receptionist'], rows: [
+      { h: 'How is it different from a menu chatbot?', p: ['A menu chatbot makes the customer choose from fixed buttons. An AI assistant reads a normal message, such as “Saturday 11 free hai kya?”, and acts on it. If your customers only ever need two or three fixed options, a menu is simpler and is the better choice.'],
+        table: { head: ['', 'Menu chatbot', 'AI assistant'], rows: [
           ['Customer writes', 'Picks a button', 'Types normally, in their own words'],
           ['Booking', 'Often sends a link or a form', 'Checks the calendar and books in the chat'],
           ['Unknown question', 'Repeats the menu', 'Says it does not know and calls your team'],
@@ -32,10 +32,10 @@ export const PAGES = [
         ['Go live, then add', 'Reminders, follow-up and other jobs come once the first one runs well.']] },
     ],
     faq: [
-      ['Which languages can the AI receptionist speak?', 'We build for English, Hindi, Telugu and Hinglish. Tell us if your customers use another language.'],
+      ['Which languages can the AI assistant speak?', 'We build for English, Hindi, Telugu and Hinglish. Tell us if your customers use another language.'],
       ['Does it replace my front desk?', 'No. It takes the repeated messages and the after-hours ones. Your team steps in for the conversations that need a person.'],
       ['What should I prepare before starting?', 'Your services, timings and rules, and the twenty questions customers ask most. Decide which questions must always go to a person.'],
-      ['How much does a WhatsApp AI receptionist cost?', 'It depends on how many jobs it does and which tools it connects to. Send us your details and we reply with a short plan that includes the cost.'],
+      ['How much does a WhatsApp AI Assistant cost?', 'It depends on how many jobs it does and which tools it connects to. Send us your details and we reply with a short plan that includes the cost.'],
     ],
   },
   {
@@ -51,7 +51,7 @@ export const PAGES = [
         ['The agent checks', 'It looks at the doctor’s calendar and offers the slots that are free.'],
         ['It books', 'The patient picks a time, and the visit goes into the calendar.'],
         ['It follows up', 'A reminder goes out before the visit and a message after it.']] },
-      { h: 'What have you already built for clinics?', p: ['We built an AI receptionist for a clinic as a set of connected agents, using n8n, Airtable, Google Calendar and pgvector. It checks the calendar, books, reschedules and cancels, and answers questions from the clinic’s own knowledge base. It sends reminders and follow-ups on its own schedule, and raises a staff enquiry when a person is needed.', 'This is a working system we can show you, not a client result.'] },
+      { h: 'What have you already built for clinics?', p: ['We built an AI assistant for a clinic as a set of connected agents, using n8n, Airtable, Google Calendar and pgvector. It checks the calendar, books, reschedules and cancels, and answers questions from the clinic’s own knowledge base. It sends reminders and follow-ups on its own schedule, and raises a staff enquiry when a person is needed.', 'This is a working system we can show you, not a client result.'] },
       { h: 'What should always go to a person?', p: ['We suggest sending these straight to your staff, and we agree the list with you before anything goes live:'], list: [
         'Symptoms, diagnosis, medicines and anything that needs a clinician.', 'Emergencies.', 'Complaints and refunds.', 'Any question your approved information does not answer.'] },
       { h: 'How is patient information handled?', p: ['The agent collects only what a booking needs. We design each system with India’s Digital Personal Data Protection (DPDP) Act 2023 in mind. Your clinic decides what is stored and who can see it.'] },
@@ -95,7 +95,7 @@ export const PAGES = [
     sections: [
       { h: 'What can you automate with n8n?', p: ['n8n is a workflow tool that links your apps and AI models, so a job can run from start to finish without copying and pasting. Good first jobs:'], list: [
         'Lead capture, enrichment, scoring and routing into your CRM.', 'WhatsApp replies, booking, reminders and follow-up.', 'Reading invoices, checking the figures and updating your sheet or accounts.', 'Customer support answered from your own documents.', 'Regular ad and sales reports sent to your team.'] },
-      { h: 'What n8n systems have you built?', p: ['An eleven-workflow lead generation engine, using n8n and Postgres, that sources, enriches, scores and contacts leads. It handles email replies, avoids duplicates and waits for a person’s approval before sensitive messages go out.', 'A clinic receptionist, using n8n, Airtable, Google Calendar and pgvector, that books, reschedules, cancels and sends reminders. Both are working systems we built, not client results.'] },
+      { h: 'What n8n systems have you built?', p: ['An eleven-workflow lead generation engine, using n8n and Postgres, that sources, enriches, scores and contacts leads. It handles email replies, avoids duplicates and waits for a person’s approval before sensitive messages go out.', 'A clinic assistant, using n8n, Airtable, Google Calendar and pgvector, that books, reschedules, cancels and sends reminders. Both are working systems we built, not client results.'] },
       { h: 'What makes an n8n workflow reliable?', p: ['A demo is easy. A workflow your business depends on needs more, and this is what we plan for:'], list: [
         'Running twice must not send twice: repeated events are caught.', 'Errors are caught and reported, not lost.', 'A person approves sensitive messages.', 'The AI uses approved information and says so when it does not know.', 'Keys stay in n8n credentials, never inside the workflow.'] },
       { h: 'When is n8n the wrong choice?', p: ['If a built-in feature of your CRM, a simple form or a fixed reminder already does the job, use that. It costs less and has less to go wrong. n8n earns its place when several apps are involved, or when the steps change with each case.'] },
@@ -112,12 +112,12 @@ export const PAGES = [
     title: 'About Agentic Brains AI | AI Automation Agency, Hyderabad',
     description: 'The facts about Agentic Brains AI: what we build, who we work with, where we are based, the languages and tools we support, and how to reach us.',
     h1: 'About Agentic Brains AI',
-    answer: 'Agentic Brains AI is an AI automation agency in Hyderabad, India. It builds AI agents that answer customers, book appointments, follow up with leads, create content and process invoices. Its main product is a WhatsApp AI receptionist for clinics, salons, gyms, real estate and travel businesses.',
+    answer: 'Agentic Brains AI is an AI automation agency in Hyderabad, India. It builds AI agents that answer customers, book appointments, follow up with leads, create content and process invoices. Its main product is a WhatsApp AI Assistant for clinics, salons, gyms, real estate and travel businesses.',
     sections: [
       { h: 'Key facts', table: { head: ['Fact', 'Detail'], rows: [
-        ['Name', 'Agentic Brains AI'], ['What it is', 'AI automation agency'], ['Based in', 'Hyderabad, Telangana, India'],
+        ['Name', 'Agentic Brains AI'], ['What it is', 'AI automation agency'], ['Based in', 'Hyderabad, Telangana, India'], ['Address', '9-4-51/35/20, IAS Colony, Hakimpet, Hyderabad, Telangana 500008'],
         ['Works with', 'Businesses across India, and clients in the US, UK and Australia'],
-        ['Main product', 'WhatsApp AI receptionist: replies, booking, reminders and follow-up'],
+        ['Main product', 'WhatsApp AI Assistant: replies, booking, reminders and follow-up'],
         ['Other agents', 'Lead generation, sales, content, marketing and knowledge agents'],
         ['In development', 'QR restaurant ordering'],
         ['Languages', 'English, Hindi, Telugu and Hinglish'],

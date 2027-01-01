@@ -18,6 +18,10 @@ test('each page has one h1, its own title and description, a canonical and valid
     for (const q of graph.find(x => x['@type'] === 'FAQPage')?.mainEntity ?? []) assert.ok(text.includes(q.acceptedAnswer.text), `${name}: ${q.name}`);
   }
 });
+test('the address in the structured data is the one on the home page', () => {
+  const org = JSON.parse(all['index.html'].match(/ld\+json">(.+?)<\/script>/)[1])['@graph'][0].address;
+  assert.ok(all['index.html'].includes(`${org.streetAddress}, Hyderabad, Telangana ${org.postalCode}</p>`));
+});
 test('links between pages and to files work', () => {
   const ids = new Set([...all['index.html'].matchAll(/id="([^"]+)"/g)].map(m => m[1]));
   for (const [name, html] of pages) for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {

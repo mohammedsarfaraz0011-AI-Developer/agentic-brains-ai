@@ -1,7 +1,7 @@
 /* content.js: every list, price, link and contact detail on the site.
    Change words here. Nothing in here should be a claim you cannot prove. */
 export const CONTENT = {
-  contact: { email: 'agenticbrainsai@gmail.com', phone: '8297273130', phoneIntl: '+918297273130', city: 'Hyderabad, India', whatsapp: 'https://wa.me/919885640291' },
+  contact: { email: 'agenticbrainsai@gmail.com', phone: '8297273130', phoneIntl: '+918297273130', city: 'Hyderabad, India', street: '9-4-51/35/20, IAS Colony, Hakimpet', postcode: '500008', whatsapp: 'https://wa.me/919885640291' },
   // Cloudflare Turnstile site keys (both public). testSiteKey is Cloudflare's own test key, used on localhost only.
   turnstile: { siteKey: '0x4AAAAAAHM6PVE9ZJGKtXTo', testSiteKey: '1x00000000000000000000AA' },
   // Empty links stay hidden. Add Instagram, YouTube and so on when they are ready.
@@ -24,7 +24,7 @@ export const CONTENT = {
   ],
 
   products: [
-    ['chat', 'WhatsApp AI receptionist', 'Replies, books, reminds and follows up, day and night.', '#p-reception'],
+    ['chat', 'WhatsApp AI Assistant', 'Replies, books, reminds and follows up, day and night.', '#p-reception'],
     ['magnet', 'Lead generation agent', 'Collects leads, fills in the gaps and ranks them.', '#p-lead'],
     ['pipeline', 'Sales agent', 'Answers objections, books the call and keeps following up.', '#p-sales'],
     ['pen', 'Content agent', 'Drafts posts, videos and blogs in your own voice.', '#p-content'],
@@ -63,7 +63,7 @@ export const CONTENT = {
     ['pen', 'Content creation', 'Drafts posts, images, videos and blogs in the way your brand already speaks.'],
     ['chart', 'Performance marketing', 'Runs the repetitive side of ad campaigns: reports, budget checks and lead follow-up.'],
     ['camera', 'UGC AI ads', 'Creator-style video ads made with AI: script, presenter, product shots and captions.'],
-    ['browser', 'Website building', 'Fast websites with forms, chat and booking wired to your automations from day one.'],
+    ['browser', 'Website development', 'Fast websites with forms, chat and booking wired to your automations from day one.'],
     ['pipeline', 'Sales pipeline automation', 'Moves every deal forward with reminders, follow-ups and a pipeline that updates itself.'],
   ],
 
@@ -79,7 +79,7 @@ export const CONTENT = {
 
   // Real builds by the founder. These are systems, not client results.
   builds: [
-    { title: 'AI receptionist for a clinic', tags: ['n8n', 'Airtable', 'Google Calendar', 'pgvector'],
+    { title: 'AI assistant for a clinic', tags: ['n8n', 'Airtable', 'Google Calendar', 'pgvector'],
       problem: 'Patients message to book, move or cancel. The front desk is busy with the people in front of it.',
       built: 'A set of connected agents that checks the calendar, books, reschedules and cancels, then answers questions from the clinic’s own knowledge base.',
       does: 'Sends reminders and follow-ups on its own schedule and raises a staff enquiry when a person is needed.' },
@@ -100,7 +100,7 @@ export const CONTENT = {
 
   faq: [
     ['What does Agentic Brains AI do?', 'We build AI agents and automations that take over repeated work in your business: answering messages, booking, following up, finding leads, making content and processing invoices.'],
-    ['What is included in the WhatsApp AI receptionist?', 'Replies to customers, booking, reminders and follow-up.'],
+    ['What is included in the WhatsApp AI Assistant?', 'Replies to customers, booking, reminders and follow-up.'],
     ['Can I see it working before I decide?', 'Yes. We set up a live demo using your own business details, so you can message it yourself first.'],
     ['What happens when the AI does not know the answer?', 'It says so and connects the customer to your team. It is told to use only the information you have approved.'],
     ['Which languages can it speak?', 'We build for English, Hindi, Telugu and Hinglish. Tell us if your customers use another language.'],

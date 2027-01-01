@@ -20,7 +20,7 @@ One long night. The visitor starts at a lake at 2 am with a glowing brain at wor
 | Token | Hex | Use |
 |---|---|---|
 | `--black` | `#000000` | Content sections, frame masks |
-| `--ivory` | `#FBF4EA` | Text on dark, buttons, floating pill, receptionist card |
+| `--ivory` | `#FBF4EA` | Text on dark, buttons, floating pill, assistant card |
 | `--paper` | `#F3ECDD` | Services, About and FAQ sections |
 | `--ink` | `#14110C` | Text on light, dark buttons |
 | `--gold` | `#F0C77A` | One phrase per heading, small labels, focus ring |
@@ -48,14 +48,14 @@ Large means light, small means heavier. Nothing below 13px. One gold phrase per 
 | Hero, "Tireless" | `top` | Night lake |
 | Statement | `meet` | Black |
 | Seven products | `products` | Black |
-| Answer, AI receptionist | `answer`, `p-reception` | Amber |
+| Answer, AI assistant | `answer`, `p-reception` | Amber |
 | Acquire, leads and sales | `acquire` | Crimson |
 | Create, AI production | `create`, `production` | Violet |
 | Know, knowledge assistant | `know`, `p-know` | Green |
 | Services | `services` | Paper |
 | Solutions by industry | `industries` | Black |
 | Work | `work` | Black |
-| Receptionist card | `offer` | Black, ivory card |
+| Assistant card | `offer` | Black, ivory card |
 | Tools, moving strip | none | Black |
 | About | `about` | Paper |
 | Insights | `insights` | Black |
@@ -72,7 +72,7 @@ Large means light, small means heavier. Nothing below 13px. One gold phrase per 
 - **Outline button:** phone number with icon, glass background.
 - **Floating pill:** bottom centre, 300px, chapter name and menu.
 - **WhatsApp pill:** "WhatsApp Enquiry" with the white logo, near-black `#10131C`, thin light border, 48px, bottom right. Below 820px the floating pill moves left to make room. On phones the label is just "WhatsApp".
-- **Footer:** logo and tagline on their own row, then city, links and social.
+- **Footer:** logo and tagline, then address, phone and email on the left; links and copyright at the bottom right. One column below 820px.
 - **Frame:** square-cornered window on to the live scene, holding an ivory app screen with 14px corners and a deep shadow.
 - **Status chip:** green for done, orange for needs attention, sand for neutral.
 - **Icons:** own set, 24px grid, 1.6px line, round ends. In `app.js` as `I`. Do not mix in another set.

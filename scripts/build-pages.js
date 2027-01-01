@@ -19,7 +19,7 @@ const org = {
   '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: NAME, url: `${SITE}/`, description: DESC,
   logo: { '@type': 'ImageObject', url: `${SITE}/media/logo.png`, width: 512, height: 512 }, image: `${SITE}/media/share.jpg`,
   email: C.contact.email, telephone: C.contact.phoneIntl,
-  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', streetAddress: C.contact.street, addressLocality: 'Hyderabad', addressRegion: 'Telangana', postalCode: C.contact.postcode, addressCountry: 'IN' },
   areaServed: ['India', 'United States', 'United Kingdom', 'Australia'].map(name => ({ '@type': 'Country', name })),
   knowsLanguage: ['en', 'hi', 'te'], sameAs: Object.values(C.social).filter(Boolean),
   knowsAbout: ['AI agents', 'WhatsApp automation', 'Appointment booking automation', 'Lead generation automation', 'n8n', 'LangGraph'],
@@ -63,7 +63,7 @@ function home(html) {
 
 /* ---------- search pages ---------- */
 const svg = (d, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const ARROW = svg('M5 12h14M13 6l6 6-6 6'), PHONE = svg('M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z'), PLUS = svg('M12 5v14M5 12h14');
+const ARROW = svg('M5 12h14M13 6l6 6-6 6'), PHONE = svg('M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z'), PLUS = svg('M12 5v14M5 12h14'), PIN = svg('M12 21c-4-5-7-8-7-11a7 7 0 0 1 14 0c0 3-3 6-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z'), MAIL = svg('M3 6h18v12H3zM3 7l9 7 9-7');
 const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M16 8c-2-3-7-2-7 1-3 0-4 4-2 6-2 2-1 6 2 6 0 4 5 5 7 2M16 8c2-3 7-2 7 1 3 0 4 4 2 6 2 2 1 6-2 6 0 4-5 5-7 2M9 15h3M20 15h3"/><circle cx="16" cy="16" r="2"/></svg>';
 const brand = `<a class="brand" href="/" aria-label="${NAME}, home">${LOGO}<span><b>${NAME}</b><small>AI automation agency</small></span></a>`;
 const menu = C.menu.map(([t, h]) => [t, h === '#top' ? '/' : '/' + h]);
@@ -115,14 +115,14 @@ ${ld(graph)}
   ${brand}
   <nav aria-label="Main">${menu.map(([t, h]) => `<div class="top"><a href="${h}">${esc(t)}</a></div>`).join('')}</nav>
   <a class="btn line phone" href="${tel}" aria-label="Call +91 82972 73130">${PHONE}<span>+91 82972 73130</span></a>
-  <a class="btn" href="/#contact"><span class="long">Get my automation plan</span><span class="short">Get a plan</span>${ARROW}</a>
+  <a class="btn" href="/#plan"><span class="long">Get my automation plan</span><span class="short">Get a plan</span>${ARROW}</a>
 </header>
 <main id="main">
 <section class="black lphead">
   <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(p.nav)}</span></nav>
   <h1>${esc(p.h1)}</h1>
   <p class="answer">${esc(p.answer)}</p>
-  <p class="acts"><a class="btn" href="/#contact">See a live demo ${ARROW}</a><a class="text" href="${tel}">Call 82972 73130</a></p>
+  <p class="acts"><a class="btn" href="/#plan">See a live demo ${ARROW}</a><a class="text" href="${tel}">Call 82972 73130</a></p>
 </section>
 <div class="paper lpbody">
 ${p.sections.map(section).join('\n')}
@@ -131,13 +131,13 @@ ${p.faq.length ? `<section class="paper faq lpfaq"><header><h2>Common questions<
 <section class="black lpnext">
   <h2>Tell us what should run <em>while you sleep</em></h2>
   <p>We reply with a short plan: what to automate first, what it needs and what it costs.</p>
-  <p class="acts"><a class="btn" href="/#contact">Get my automation plan ${ARROW}</a><a class="text" href="mailto:${C.contact.email}">${C.contact.email}</a></p>
+  <p class="acts"><a class="btn" href="/#plan">Get my automation plan ${ARROW}</a><a class="text" href="mailto:${C.contact.email}">${C.contact.email}</a></p>
 </section>
 </main>
 <footer>
   <div class="foot-brand">${brand}</div>
-  <span>${C.contact.city}</span>
-  <nav aria-label="More pages"><a href="/">Home</a>${others.map(x => `<a href="/${x.slug}">${esc(x.nav)}</a>`).join('')}<a href="${C.social.LinkedIn}" rel="noopener">LinkedIn</a></nav>
+  <address class="foot-at"><b>${NAME}</b><p>${PIN}${C.contact.street}, Hyderabad, Telangana ${C.contact.postcode}</p><a href="${tel}">${PHONE}+91 82972 73130</a><a href="mailto:${C.contact.email}">${MAIL}${C.contact.email}</a></address>
+  <div class="foot-end"><div class="foot-links"><nav aria-label="More pages"><a href="/">Home</a>${others.map(x => `<a href="/${x.slug}">${esc(x.nav)}</a>`).join('')}<a href="${C.social.LinkedIn}" rel="noopener">LinkedIn</a></nav></div><p>© ${UPDATED.slice(0, 4)} ${NAME}. All Rights Reserved.</p><p><a href="/privacy">Privacy Policy</a></p></div>
 </footer>
 </body>
 </html>
@@ -146,7 +146,7 @@ ${p.faq.length ? `<section class="paper faq lpfaq"><header><h2>Common questions<
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...PAGES.map(p => p.slug)].map(s => `  <url><loc>${SITE}/${s}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}
+${['', ...PAGES.map(p => p.slug), 'privacy'].map(s => `  <url><loc>${SITE}/${s}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}
 </urlset>
 `;
 const llms = `# ${NAME}

@@ -5,7 +5,7 @@ Marketing site for Agentic Brains AI, an AI automation agency in Hyderabad. One 
 This file covers code, data and deployment. `DESIGN.md` covers everything visual: read it before touching `public/`.
 
 ## Status
-The Worker, the enquiry backend and the tests are built and work locally (phases 1 to 3 of `PROMPT.md`). Not live yet. The main address is `https://agenticbrainsai.com`, without `www`. Before launch: replace the Turnstile test site key in `content.js`. Delete this section after launch.
+Live at `https://agenticbrainsai.com` on Cloudflare; `www` redirects to it. The form saves to Supabase. Still to do: confirm one enquiry reaches HubSpot, and connect the GitHub repository to Cloudflare so that a push to `main` deploys (until then, run `npm run deploy`). Delete this section once those are done.
 
 ## Stack
 | Layer | Technology |
@@ -33,11 +33,12 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
 |---|---|
 | `public/content.js` | Every list, link, FAQ and contact detail. **Change words here first.** |
 | `public/index.html` | Page structure, headings, product chapters, form |
+| `public/privacy.html` | Privacy policy, linked from the footer. Update it when the form or its services change |
 | `public/styles.css` | Tokens in `:root`, then sections in page order |
 | `public/scene.js` | WebGL2 scenes, star flight, particle brain |
 | `public/app.js` | Fills lists, header, scroll story, product screens, form |
 | `public/_headers` | Security and cache headers for static files |
-| `scripts/pages.js` | Words on the search pages (`/whatsapp-ai-receptionist`, `/about` and so on) |
+| `scripts/pages.js` | Words on the search pages (`/whatsapp-ai-assistant`, `/about` and so on) |
 | `scripts/build-pages.js` | Writes those pages, the lists in `index.html`, structured data, `sitemap.xml` and `llms.txt` |
 | `worker/index.js` | Sends `/api/lead` to its route, answers other `/api/*` with a JSON 404 |
 | `worker/routes/lead.js` | The enquiry flow |
@@ -58,6 +59,7 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
   "main": "./worker/index.js",
   "compatibility_date": "2026-12-17",
   "observability": { "enabled": true },
+  "routes": [{ "pattern": "agenticbrainsai.com", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -69,7 +71,7 @@ No frameworks. Zero runtime npm packages. Wrangler is the only dev dependency. A
   ]
 }
 ```
-Add `routes` with `custom_domain: true` when the domain is known.
+The `www` redirect is a Cloudflare Redirect Rule, not part of this file.
 
 ## Enquiry flow
 `POST /api/lead`

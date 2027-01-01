@@ -10,7 +10,7 @@
 ## Pages
 
 - [Home](https://agenticbrainsai.com/): every product, service, industry and answer on one page
-- [WhatsApp AI receptionist](https://agenticbrainsai.com/whatsapp-ai-receptionist): An AI receptionist on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.
+- [WhatsApp AI Assistant](https://agenticbrainsai.com/whatsapp-ai-assistant): An AI assistant on WhatsApp that replies, books, reminds and follows up in English, Hindi, Telugu and Hinglish. Built in Hyderabad. Try a live demo first.
 - [AI booking for clinics](https://agenticbrainsai.com/ai-appointment-booking-for-clinics): WhatsApp appointment booking for dental and medical clinics. Patients book, move or cancel by message, and reminders go out on time. Built in Hyderabad.
 - [Real estate lead automation](https://agenticbrainsai.com/real-estate-lead-automation): AI agents that reply to property enquiries, ask budget and location, rank buyers and book site visits. For real estate teams in Hyderabad and across India.
 - [n8n automation](https://agenticbrainsai.com/n8n-automation-agency): n8n workflows and AI agents for lead generation, booking, support, invoices and reporting. Based in Hyderabad, working with India, the US, UK and Australia.
@@ -27,7 +27,7 @@
 - Content creation: Drafts posts, images, videos and blogs in the way your brand already speaks.
 - Performance marketing: Runs the repetitive side of ad campaigns: reports, budget checks and lead follow-up.
 - UGC AI ads: Creator-style video ads made with AI: script, presenter, product shots and captions.
-- Website building: Fast websites with forms, chat and booking wired to your automations from day one.
+- Website development: Fast websites with forms, chat and booking wired to your automations from day one.
 - Sales pipeline automation: Moves every deal forward with reminders, follow-ups and a pipeline that updates itself.
 
 ## Questions and answers
@@ -36,7 +36,7 @@
 
 We build AI agents and automations that take over repeated work in your business: answering messages, booking, following up, finding leads, making content and processing invoices.
 
-### What is included in the WhatsApp AI receptionist?
+### What is included in the WhatsApp AI Assistant?
 
 Replies to customers, booking, reminders and follow-up.
 
