@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic Brains AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Agentic Brains AI builds AI agents that answer, book, follow up and sell for your business, day and night.">
+<meta name="theme-color" content="#070b1c">
+<link rel="canonical" href="https://agenticbrainsai.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agentic Brains AI">
+<meta property="og:title" content="Agentic Brains AI">
+<meta property="og:description" content="Agentic Brains AI builds AI agents that answer, book, follow up and sell for your business, day and night.">
+<meta property="og:url" content="https://agenticbrainsai.com/">
+<meta property="og:image" content="https://agenticbrainsai.com/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lake at night with a glowing brain of light above the water and the word Tireless around it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23070b1c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23f0c77a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="content.js">
+<link rel="modulepreload" href="scene.js">
+</head>
+<body>
+<a class="skip" href="#products">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Agentic Brains AI, home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M16 8c-2-3-7-2-7 1-3 0-4 4-2 6-2 2-1 6 2 6 0 4 5 5 7 2M16 8c2-3 7-2 7 1 3 0 4 4 2 6 2 2 1 6-2 6 0 4-5 5-7 2M9 15h3M20 15h3"/><circle cx="16" cy="16" r="2"/></svg><span><b>Agentic Brains AI</b><small>AI automation agency</small></span></a>
+  <nav id="mainNav" aria-label="Main"></nav>
+  <a class="btn line phone" data-tel href="tel:+918297273130" aria-label="Call +91 82972 73130"><i data-i="phone"></i><span>+91 82972 73130</span></a>
+  <a class="btn" href="#contact"><span class="long">Get my automation plan</span><span class="short">Get a plan</span><i data-i="arrow"></i></a>
+</header>
+
+<main id="top">
+<section class="hero" data-scene="0" data-name="Tireless" data-nav="home">
+  <div class="stick">
+    <div class="ring-wrap" aria-hidden="true"><div class="ring" id="ring"></div><div class="ring mirror" id="ring2"></div></div>
+    <div class="hero-foot">
+      <div><h1>AI agents that answer, book, follow up and sell for your business, day and night.</h1>
+        <p class="acts"><a class="btn" href="#contact">See a live demo <i data-i="arrow"></i></a><a class="text" href="#answer">Scroll to fly in</a></p></div>
+      <ul class="index" id="heroIndex"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="black meet" id="meet" data-name="Meet us" data-nav="home">
+  <p class="fill" id="fill">Your customers write at 9 pm, on Sundays and in the middle of a busy shift. Agentic Brains AI builds the team that is always there to reply, book, follow up and keep the work moving.</p>
+  <div class="outcomes"><div><h3>What you get back</h3><p>Time, replies and follow-ups that used to slip away.</p></div><ol id="outcomes"></ol></div>
+</section>
+
+<section class="black products" id="products" data-name="Products" data-nav="products">
+  <header><h2>Seven agents, <em>each with one job</em></h2><p>Start with the one that would help most this month. Each opens further down the page.</p></header>
+  <ul class="plist" id="plist"></ul>
+</section>
+
+<!-- ANSWER -->
+<section class="chapter" id="answer" data-scene="1" data-name="Answer" data-nav="products"><h2 class="giant">Answer</h2></section>
+<section class="black prod" id="p-reception" data-name="AI receptionist" data-nav="products">
+  <header><h2>Every message answered, <em>even at 2 am</em></h2><div><p>The WhatsApp AI receptionist replies, books, reminds and follows up. When it is not sure, it brings in your team.</p><a class="go" href="#contact">See a live demo <i data-i="arrow"></i></a></div></header>
+  <div class="frame"><div class="app a3" data-tilt>
+    <aside><b class="logo"><i data-i="chat"></i>Receptionist</b><a class="on"><i data-i="inbox"></i>Inbox<s>3</s></a><a><i data-i="calendar"></i>Bookings</a><a><i data-i="bell"></i>Reminders</a><a><i data-i="users"></i>Customers</a><a><i data-i="star"></i>Reviews</a><div class="me"><b>Front desk</b><small>Agent is on duty</small></div></aside>
+    <div class="mid"><p class="bar"><b>Ananya</b><small>WhatsApp, 2:04 am</small><mark class="ok">Agent replying</mark></p><div class="chat" id="chat" aria-label="Sample conversation"></div><p class="type">Agent is handling this chat<i data-i="send"></i></p></div>
+    <div class="log"><b>What the agent did</b><ul id="alog"></ul></div>
+  </div></div>
+  <div class="trio">
+    <article><div class="frame s"><div class="mini slots" data-tilt><b>Saturday</b><p><span>10:00</span><span class="x">10:30</span><span class="hit">11:00</span><span>11:30</span><span class="x">12:00</span><span>12:30</span></p><mark class="ok">11:00 booked</mark></div></div><h3>Books the right slot</h3><p>Checks your calendar first, so two people never get the same time.</p></article>
+    <article><div class="frame s"><div class="mini steps" data-tilt><p><i data-i="bell"></i>Reminder, a day before<mark class="ok">Sent</mark></p><p><i data-i="chat"></i>“Can I come at 12?”<mark>Moved</mark></p><p><i data-i="star"></i>Follow-up after the visit<mark class="ok">Sent</mark></p></div></div><h3>Reminds and follows up</h3><p>Fewer empty slots, and nobody has to remember to send the message.</p></article>
+    <article><div class="frame s"><div class="mini card" data-tilt><p><small>Name</small>Ananya</p><p><small>Needs</small>Dental cleaning</p><p><small>Prefers</small>Saturday mornings</p><p><small>Language</small>English, Telugu</p></div></div><h3>Collects customer details</h3><p>Name, need and preferences go straight into your customer list.</p></article>
+  </div>
+  <div class="impact"><h3>What changes in your business</h3><dl><div><dt>Before</dt><dd>Messages wait until someone is free.</dd></div><div><dt>After</dt><dd>Every customer gets a reply straight away, at any hour.</dd></div><div><dt>Your team</dt><dd>Steps in only for the conversations that need a person.</dd></div></dl></div>
+</section>
+
+<!-- ACQUIRE -->
+<section class="chapter" id="acquire" data-scene="2" data-name="Acquire" data-nav="products"><h2 class="giant">Acquire</h2></section>
+<section class="black prod" data-name="Lead and sales agents" data-nav="products">
+  <header><h2>Leads found, checked and <em>followed up</em></h2><div><p>The lead generation agent fills the pipeline. The sales agent talks to every lead until there is a clear yes or no.</p><a class="go" href="#contact">Plan my pipeline <i data-i="arrow"></i></a></div></header>
+  <div class="frame"><div class="app board" data-tilt><p class="bar"><b>Sales pipeline</b><small>Updated by agents</small><mark class="ok">Live</mark></p><div class="cols" id="cols"></div></div></div>
+  <div class="duo">
+    <article id="p-lead"><div class="frame s"><div class="mini steps" data-tilt><p><i data-i="magnet"></i>Enquiry from Meta ad<mark class="ok">Captured</mark></p><p><i data-i="id"></i>Company and role added<mark class="ok">Enriched</mark></p><p><i data-i="filter"></i>Budget fits, ready this month<mark class="hot">Priority</mark></p></div></div><h3>Lead generation agent</h3><p>Collects leads from ads, forms, listings and outreach, fills in the gaps and ranks them.</p></article>
+    <article id="p-sales"><div class="frame s"><div class="mini talk" data-tilt><p class="in">Is the price negotiable?</p><p class="out">I can share the two plans we offer. Shall I book a 10-minute call with Imran today?</p><p class="in">Yes, 5 pm</p></div></div><h3>Sales agent</h3><p>Answers objections with facts you approved, books the call and keeps the follow-up going.</p></article>
+  </div>
+  <div class="impact"><h3>What changes in your business</h3><dl><div><dt>Before</dt><dd>Leads sit in sheets, inboxes and phones.</dd></div><div><dt>After</dt><dd>Each lead has an owner, a next step and a date.</dd></div><div><dt>Your team</dt><dd>Spends its day talking to buyers, not searching for them.</dd></div></dl></div>
+</section>
+
+<!-- CREATE -->
+<section class="chapter" id="create" data-scene="3" data-name="Create" data-nav="production"><h2 class="giant">Create</h2></section>
+<section class="black prod" id="production" data-name="AI production" data-nav="production">
+  <header><h2>A month of content, <em>in your own voice</em></h2><div><p>The content agent drafts posts, videos and blogs. The marketing agent schedules them, runs the campaign chores and reports back.</p><a class="go" href="#contact">Plan my content <i data-i="arrow"></i></a></div></header>
+  <div class="frame"><div class="app cal" data-tilt><p class="bar"><b>Content calendar</b><small>Next two weeks</small><mark>4 need your approval</mark></p><div class="days" id="days"></div></div></div>
+  <div class="trio">
+    <article id="p-content"><div class="frame s"><div class="mini post" data-tilt><b>Draft post</b><p>Three signs your front desk needs help, and one easy fix.</p><p class="tags"><mark class="ok">On brand</mark><mark>Facts checked</mark></p></div></div><h3>Content agent</h3><p>Learns from what you have already published. Nothing goes out without your yes.</p></article>
+    <article id="p-ugc"><div class="frame s"><div class="mini reel" data-tilt><i data-i="play"></i><p><b>Hook</b><span style="--w:22%"></span></p><p><b>Show</b><span style="--w:46%;--x:22%"></span></p><p><b>Offer</b><span style="--w:32%;--x:68%"></span></p></div></div><h3>UGC AI ads</h3><p>Creator-style video ads for your product, scripted, voiced and captioned.</p></article>
+    <article id="p-marketing"><div class="frame s"><div class="mini steps" data-tilt><p><i data-i="chart"></i>Morning ad report<mark class="ok">Ready</mark></p><p><i data-i="bell"></i>Ad set spending too fast<mark class="hot">Flagged</mark></p><p><i data-i="users"></i>New leads sent to CRM<mark class="ok">Synced</mark></p></div></div><h3>Marketing agent</h3><p>Watches campaigns, flags problems and moves new leads into your CRM.</p></article>
+  </div>
+  <div class="impact"><h3>What changes in your business</h3><dl><div><dt>Before</dt><dd>Posting stops whenever work gets busy.</dd></div><div><dt>After</dt><dd>A steady plan runs in the background, ready for approval.</dd></div><div><dt>Your team</dt><dd>Reviews and approves in place of starting from a blank page.</dd></div></dl></div>
+</section>
+
+<!-- KNOW -->
+<section class="chapter" id="know" data-scene="4" data-name="Know" data-nav="products"><h2 class="giant">Know</h2></section>
+<section class="black prod" id="p-know" data-name="Knowledge assistant" data-nav="products">
+  <header><h2>Every answer your business has, <em>on request</em></h2><div><p>The knowledge assistant reads your documents and answers staff and customers from them, and shows where each answer came from.</p><a class="go" href="#contact">Try it on my documents <i data-i="arrow"></i></a></div></header>
+  <div class="frame"><div class="app ask" data-tilt><div class="docs"><b class="logo"><i data-i="book"></i>Library</b><a class="on"><i data-i="file"></i>Price list</a><a><i data-i="file"></i>Refund policy</a><a><i data-i="file"></i>Staff handbook</a><a><i data-i="file"></i>Service brochure</a></div><div class="mid"><p class="q">Can a customer cancel on the same day?</p><div class="ans"><p>Yes, up to four hours before the appointment. After that, the visit counts as used.</p><mark><i data-i="file"></i>Refund policy, page 2</mark></div><p class="q">Do we give a student discount?</p><div class="ans"><p>I can’t find that in your documents, so I won’t guess. I’ve asked your manager to confirm.</p><mark class="hot"><i data-i="users"></i>Sent to a person</mark></div></div></div></div>
+  <div class="duo">
+    <article id="p-invoice"><div class="frame s"><div class="mini steps" data-tilt><p><i data-i="receipt"></i>Supplier invoice read<mark class="ok">Matched</mark></p><p><i data-i="filter"></i>Tax total does not add up<mark class="hot">Flagged</mark></p><p><i data-i="bell"></i>Payment reminder<mark class="ok">Sent</mark></p></div></div><h3>Invoice processing</h3><p>Reads each invoice, checks the figures and updates your records. Odd ones wait for you.</p></article>
+    <article id="p-qr"><div class="frame s"><div class="mini qr" data-tilt><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0zM4 0h1v2H4zM4 4h2v1H4zM7 4h2v1H7zM3 3h1v1H3zM5 6h1v3H5zM7 6h1v1H7zM8 8h1v1H8zM6 7h1v1H6z"/><path fill="#fbf8f1" d="M1 1h1v1H1zM7 1h1v1H7zM1 7h1v1H1z"/></svg><div><b>Table 4</b><p>Scan, order and pay from the phone.</p><mark>In development</mark></div></div></div><h3>QR restaurant ordering</h3><p>Guests open the menu, order and pay from their table. We are building this now.</p></article>
+  </div>
+  <div class="impact"><h3>What changes in your business</h3><dl><div><dt>Before</dt><dd>Answers live in one person’s head.</dd></div><div><dt>After</dt><dd>Anyone can ask and get the approved answer.</dd></div><div><dt>Your team</dt><dd>Stops interrupting each other for the same five questions.</dd></div></dl></div>
+</section>
+
+<section class="paper" id="services" data-name="Services" data-nav="services">
+  <header><h2>One team for the whole path, from first click to paid invoice</h2><p>Pick one job to start with. Add the next when the first is working.</p></header>
+  <ul class="svc" id="svc"></ul>
+</section>
+
+<section class="black ind" id="industries" data-name="Industries" data-nav="industries">
+  <h2>Built around how <em>your business</em> runs</h2>
+  <div class="indgrid"><div class="tabs" role="tablist" aria-label="Industries" id="tabs"></div><div class="panel" id="panel" role="tabpanel" aria-live="polite"></div></div>
+</section>
+
+<section class="black work" id="work" data-name="Work" data-nav="work">
+  <header><h2>What we have <em>already built</em></h2><p>Working systems, described plainly. Client stories will join them as projects finish.</p></header>
+  <div class="builds" id="builds"></div>
+  <div class="stories" id="stories"></div>
+</section>
+
+<section class="black offer" id="offer" data-name="Start here" data-nav="work">
+  <div class="price"><div><h2>WhatsApp AI receptionist</h2><p>For clinics, salons, gyms, real estate and travel.</p><ul><li>Replies to customers day and night</li><li>Booking, moving and cancelling</li><li>Reminders before each visit</li><li>Follow-up after it</li></ul></div>
+    <div class="amt"><p>Message it yourself, set up with your own business details, before you decide.</p><a class="btn dark" href="#contact">Start with a demo <i data-i="arrow"></i></a></div></div>
+  <div class="other"><article><h3>Custom agents</h3><p>Lead generation, sales, content, marketing and knowledge agents, shaped around your work after a live demo on your own data.</p></article><article><h3>Meta Ads add-on</h3><p>For real estate teams: listings posted to Facebook and Instagram, and lead ads synced to your CRM.</p></article></div>
+</section>
+
+<section class="black tools" data-name="Tools" data-nav="work"><h3>Works with the tools you already use</h3><div class="mq"><ul id="stack"></ul></div></section>
+
+<section class="paper about" id="about" data-name="About" data-nav="about">
+  <header><h2>We build the part of your team that never clocks out</h2><p>Agentic Brains AI is an AI automation agency in Hyderabad. We build agents for businesses that lose customers to slow replies and lose hours to repeated work.</p></header>
+  <div class="how"><h3>How a project runs</h3><ol id="how"></ol></div>
+  <div class="how"><h3>What we hold to</h3><ul id="rules"></ul></div>
+</section>
+
+<section class="black insights" id="insights" data-name="Insights" data-nav="insights">
+  <header><h2>Worth knowing <em>before you automate</em></h2></header>
+  <div class="reads" id="reads"></div>
+</section>
+
+<section class="gold" id="impact" data-name="Your numbers" data-nav="insights">
+  <div><h2>What do missed messages cost you?</h2><p>Put in your own numbers. The starting values are only an example.</p></div>
+  <form class="calc" id="calc">
+    <label for="cm">Messages missed in a week<output id="cmo"></output><input id="cm" type="range" min="1" max="100" value="15"></label>
+    <label for="cp">Out of 10, how many would have booked?<output id="cpo"></output><input id="cp" type="range" min="1" max="10" value="2"></label>
+    <label for="cv">Average value of one booking (₹)<input id="cv" type="number" inputmode="numeric" min="0" step="100" value="1500"></label>
+    <p class="total"><span>Possible sales missed each month</span><strong id="ct"></strong><small id="cs"></small></p>
+  </form>
+</section>
+
+<section class="paper faq" id="faq" data-name="FAQ" data-nav="insights"><header><h2>Questions worth asking</h2><p>Something else on your mind? Call <a data-tel href="tel:+918297273130">82972 73130</a>.</p></header><div id="faqs"></div></section>
+
+<section class="black hours" data-name="Always on" data-nav="insights"><h2>It is always <em>office hours</em> somewhere</h2><ul id="clocks"></ul></section>
+
+<section class="end" id="contact" data-scene="5" data-name="Contact">
+  <div class="endtop"><p class="giant" aria-hidden="true">Agentic Brains AI</p></div>
+  <div class="reach">
+    <div class="say"><h2>Tell us what should run while you sleep</h2><p>We reply with a short plan: what to automate first, what it needs and what it costs.</p>
+      <ul><li><i data-i="phone"></i><a data-tel href="tel:+918297273130">82972 73130</a></li><li><i data-i="mail"></i><a data-mail href="mailto:agenticbrainsai@gmail.com">agenticbrainsai@gmail.com</a></li><li><i data-i="linkedin"></i><a data-li href="https://www.linkedin.com/company/138143906/">LinkedIn</a></li></ul></div>
+    <form id="lead" novalidate>
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required maxlength="80"></label>
+      <label for="f-business">Business name<input id="f-business" name="business" autocomplete="organization" maxlength="120"></label>
+      <label for="f-phone">Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
+      <label for="f-industry" class="w">Type of business<select id="f-industry" name="industry"></select></label>
+      <label for="f-message" class="w">What should we automate first?<textarea id="f-message" name="message" rows="3" maxlength="1500"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="check" id="check"></div>
+      <button class="btn dark w" type="submit" id="send">Get my automation plan <i data-i="arrow"></i></button>
+      <a class="btn dark w" id="callUs" data-tel href="tel:+918297273130" hidden><i data-i="phone"></i>Call 82972 73130</a>
+      <p class="w note" id="note" role="status">We use these details only to reply to you.</p>
+    </form>
+  </div>
+  <footer>
+    <div class="foot-brand"><a class="brand" href="#top" aria-label="Agentic Brains AI, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M16 8c-2-3-7-2-7 1-3 0-4 4-2 6-2 2-1 6 2 6 0 4 5 5 7 2M16 8c2-3 7-2 7 1 3 0 4 4 2 6 2 2 1 6-2 6 0 4-5 5-7 2M9 15h3M20 15h3"/><circle cx="16" cy="16" r="2"/></svg><span><b>Agentic Brains AI</b><small>AI automation agency</small></span></a>
+    <p>AI-first business automation and growth company helping ambitious businesses transform operations, accelerate revenue, and scale efficiently through intelligent automation, AI agents, and connected business systems.</p></div>
+    <span data-city>Hyderabad, India</span><nav aria-label="Footer" id="footNav"></nav><span id="social"></span></footer>
+</section>
+</main>
+
+<a class="wa" id="wa" data-wa href="https://wa.me/919885640291" target="_blank" rel="noopener" aria-label="WhatsApp Enquiry (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp<span class="more"> Enquiry</span></span></a>
+
+<div class="dock" id="dock"><button id="dockBtn" aria-expanded="false" aria-controls="dockMenu"><span id="dockName">Tireless</span><i data-i="menu"></i></button><nav id="dockMenu" aria-label="Chapters" hidden></nav></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
