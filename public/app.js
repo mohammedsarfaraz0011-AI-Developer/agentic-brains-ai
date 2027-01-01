@@ -117,7 +117,7 @@ import { state as S } from './scene.js';
   const db = $('#dockBtn'), dm = $('#dockMenu'); dm.innerHTML = [['#top', 'Start'], ['#products', 'All products'], ['#answer', 'Answer: AI receptionist'], ['#acquire', 'Acquire: leads and sales'], ['#create', 'Create: content and ads'], ['#know', 'Know: documents and invoices'], ['#services', 'Services'], ['#industries', 'Solutions by industry'], ['#work', 'Work'], ['#offer', 'Start here'], ['#about', 'About'], ['#insights', 'Insights'], ['#impact', 'Your numbers'], ['#faq', 'FAQ'], ['#contact', 'Contact']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('');
   const dock = o => { dm.hidden = !o; db.setAttribute('aria-expanded', o); }; db.addEventListener('click', () => dock(dm.hidden)); dm.addEventListener('click', () => dock(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !dm.hidden) { dock(false); db.focus(); } }); addEventListener('pointerdown', e => { if (!dm.hidden && !e.target.closest('#dock')) dock(false); });
-  $('#wa').href = C.contact.whatsapp;
+  $$('[data-wa]').forEach(a => { a.href = C.contact.whatsapp; });
   // contact links should land on the form, not on the sky above it
   $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('.reach').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#contact'); }));
 

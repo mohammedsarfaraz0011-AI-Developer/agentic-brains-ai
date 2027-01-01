@@ -72,6 +72,7 @@ Large means light, small means heavier. Nothing below 13px. One gold phrase per 
 - **Outline button:** phone number with icon, glass background.
 - **Floating pill:** bottom centre, 300px, chapter name and menu.
 - **WhatsApp button:** round, official green `#25D366`, bottom right. On phones it sits beside the floating pill.
+- **WhatsApp bar:** full width along the bottom, 48px, dark WhatsApp green `#075E54` with the green logo and the number. Its height is `--bar`; the pill and round button sit above it.
 - **Frame:** square-cornered window on to the live scene, holding an ivory app screen with 14px corners and a deep shadow.
 - **Status chip:** green for done, orange for needs attention, sand for neutral.
 - **Icons:** own set, 24px grid, 1.6px line, round ends. In `app.js` as `I`. Do not mix in another set.
