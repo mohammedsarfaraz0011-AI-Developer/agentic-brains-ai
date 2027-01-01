@@ -120,6 +120,8 @@ import { state as S } from './scene.js';
   $$('[data-wa]').forEach(a => { a.href = C.contact.whatsapp; });
   // contact links should land on the form, not on the sky above it
   $$('a[href="#contact"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('.reach').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); history.replaceState(null, '', '#contact'); }));
+  // someone arriving from another page with /#contact should land on the form too, once the lists above it are filled
+  if (location.hash === '#contact') { const go = () => $('.reach').scrollIntoView({ behavior: 'instant', block: 'start' }); go(); addEventListener('load', go, { once: true }); }
 
   /* ---------- enquiry form ---------- */
   const form = $('#lead'), note = $('#note'), send = $('#send');
