@@ -5,7 +5,7 @@ Marketing site for Agentic Brains AI, an AI automation agency in Hyderabad. One 
 This file covers code, data and deployment. `DESIGN.md` covers everything visual: read it before touching `public/`.
 
 ## Status
-The Worker, the enquiry backend and the tests are built and work locally (phases 1 to 3 of `PROMPT.md`). Not live yet. Before launch: replace `domain.example` in `index.html`, `robots.txt` and `sitemap.xml`, and the Turnstile test site key in `content.js`. Delete this section after launch.
+The Worker, the enquiry backend and the tests are built and work locally (phases 1 to 3 of `PROMPT.md`). Not live yet. The main address is `https://agenticbrainsai.com`, without `www`. Before launch: replace the Turnstile test site key in `content.js`. Delete this section after launch.
 
 ## Stack
 | Layer | Technology |

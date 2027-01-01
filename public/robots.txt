@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://domain.example/sitemap.xml
+Sitemap: https://agenticbrainsai.com/sitemap.xml

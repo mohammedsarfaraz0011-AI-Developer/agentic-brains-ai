@@ -125,7 +125,7 @@ mark{display:inline-flex;align-items:center;gap:6px;background:#ece6d8;color:#4c
 footer{background:#000;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;padding:30px max(var(--gut),calc((100vw - var(--max))/2)) 100px}footer nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:auto}footer a{padding:10px 0;text-decoration:none}footer a:hover{color:var(--gold)}
 
 /* floating chapter pill */
-.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;width:min(300px,calc(100vw - 32px))}.dock>button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;background:var(--ivory);color:var(--ink);border:0;border-radius:15px;padding:0 18px;font-weight:560;cursor:pointer;box-shadow:0 12px 34px #0009}.dock nav{position:absolute;inset:auto 0 56px;background:var(--ivory);color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 20px 60px #000b;max-height:calc(100vh - 110px);overflow:auto}.dock nav[hidden]{display:none}.dock nav a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none}.dock nav a:hover,.dock nav a.on{background:#ece2cd}
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;width:min(300px,calc(100vw - 32px))}.dock>button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;background:var(--ivory);color:var(--ink);border:0;border-radius:15px;padding:0 18px;font-weight:560;cursor:pointer;box-shadow:0 12px 34px #0009}.dock nav{position:absolute;inset:auto 0 56px;background:var(--ivory);color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 20px 60px #000b;max-height:calc(100svh - var(--navh) - 86px);overflow:auto}.dock nav[hidden]{display:none}.dock nav a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none}.dock nav a:hover,.dock nav a.on{background:#ece2cd}
 
 /* smaller screens: the same words sit on their own row, which slides sideways on a phone */
 @media(max-width:1420px){:root{--navh:114px}.nav{flex-wrap:wrap;align-content:center;gap:2px 10px;padding-block:8px 0}.nav>nav{order:9;width:calc(100% + 2*var(--gut));margin:0 calc(-1*var(--gut));padding:0 calc(var(--gut) - 11px);}.top{flex:none}}
@@ -159,3 +159,7 @@ footer{background:#000;display:flex;flex-wrap:wrap;gap:12px 30px;align-items:cen
 
 /* spam check: outside the layout until it needs the visitor */
 #lead{position:relative}#lead [hidden]{display:none}.check{position:absolute;inset:auto 0 0}.check.on{position:static;grid-column:1/-1}
+
+/* WhatsApp button: bottom right; on a phone the pill moves over to make room beside it */
+.wa{position:fixed;right:var(--gut);bottom:18px;z-index:30;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 12px 34px #0009;transition:transform .25s var(--ease)}.wa:hover{transform:scale(1.07)}.wa svg{width:32px;height:32px;fill:currentColor}
+@media(max-width:560px){.wa{right:16px;bottom:16px;width:52px;height:52px}.wa svg{width:30px;height:30px}.dock{left:16px;transform:none;width:calc(100vw - 94px)}}

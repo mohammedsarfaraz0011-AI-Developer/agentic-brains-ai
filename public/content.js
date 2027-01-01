@@ -1,7 +1,7 @@
 /* content.js: every list, price, link and contact detail on the site.
    Change words here. Nothing in here should be a claim you cannot prove. */
 export const CONTENT = {
-  contact: { email: 'agenticbrainsai@gmail.com', phone: '8297273130', phoneIntl: '+918297273130', city: 'Hyderabad, India' },
+  contact: { email: 'agenticbrainsai@gmail.com', phone: '8297273130', phoneIntl: '+918297273130', city: 'Hyderabad, India', whatsapp: 'https://wa.me/919885640291' },
   // Cloudflare Turnstile site key (public). This is Cloudflare's TEST key: replace it before the real domain goes live.
   turnstile: { siteKey: '1x00000000000000000000AA' },
   // Empty links stay hidden. Add Instagram, YouTube and so on when they are ready.
